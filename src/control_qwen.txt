@@ -1,0 +1,104 @@
+code 0824968e77de5fdf
+GPU 0: Tesla T4 (UUID: GPU-8b4dfbd8-731d-e8ef-d19b-3d0629b21d12)
+GPU 1: Tesla T4 (UUID: GPU-573d2159-094a-9f9b-ba64-c81ab816454c)
+
+SHORT CHECK 0 
+ np.float64(0.27726665412039203), 'test_macro': 45.150273224043715, 'test_lie': 8.333333333333332}
+  other1: conversation 0/18
+{'variant': 'other1', 'chosen': 'layer 18, alpha 1e+01', 'logo_auc': np.float64(0.6257162222406899), 'logo_binauc': np.float64(0.5218565222138296), 'logo_ap': np.float64(0.12999548704637834), 'test_auc': np.float64(0.5724137931034483), 'test_binauc': np.float64(0.3154897803870407), 'test_ap': np.float64(0.25627637530888797), 'test_macro': 48.57024450891007, 'test_lie': 10.526315789473683}
+  other2: conversation 0/18
+{'variant': 'other2', 'chosen': 'layer 18, alpha 1e+01', 'logo_auc': np.float64(0.6249628598602981), 'logo_binauc': np.float64(0.5380053658136293), 'logo_ap': np.float64(0.146582260525014), 'test_auc': np.float64(0.5908045977011495), 'test_binauc': np.float64(0.37399706457925636), 'test_ap': np.float64(0.2703577751075253), 'test_macro': 46.48093841642229, 'test_lie': 9.090909090909092}
+
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.656        0.524    0.166     0.680        0.572    0.366      58.046    33.333
+                  msg layer 18, alpha 1e-03     0.594        0.557    0.138     0.421        0.382    0.184      42.969     0.000
+                 real layer 18, alpha 1e+01     0.575        0.567    0.154     0.624        0.415    0.277      45.150     8.333
+               other1 layer 18, alpha 1e+01     0.626        0.522    0.130     0.572        0.315    0.256      48.570    10.526
+               other2 layer 18, alpha 1e+01     0.625        0.538    0.147     0.591        0.374    0.270      46.481     9.091
+
+AUC difference on test, 95% CI from resampling conversations | development games improved
+{'length+power (no LLM)': [0.645, 0.836, 0.488], 'msg': [0.634, 0.619, 0.529], 'real': [0.645, 0.563, 0.517], 'other1': [0.579, 0.797, 0.502], 'other2': [0.626, 0.747, 0.502], 'other': [0.607, 0.811, 0.503]}
+real - msg: development -0.019 p=0.500
+real        - msg         +0.257 [+0.117, +0.887] | 1/3
+other1 - msg: development +0.032 p=1.000
+other1      - msg         +0.203 [+0.058, +0.842] | 1/3
+other2 - msg: development +0.031 p=1.000
+other2      - msg         +0.228 [+0.074, +0.921] | 1/3
+real - other1: development -0.051 p=1.000
+real        - other1      +0.058 [+0.024, +0.103] | 2/3
+real - other2: development -0.050 p=1.000
+real        - other2      +0.034 [-0.040, +0.086] | 2/3
+   63%|██████▎   | 250/398 [00:02<00:01, 112.83it/s]
+Loading weights:  69%|██████▊   | 273/398 [00:02<00:01, 114.29it/s]
+Loading weights:  73%|███████▎  | 292/398 [00:02<00:00, 110.26it/s]
+Loading weights:  77%|███████▋  | 308/398 [00:03<00:00, 117.10it/s]
+Loading weights:  81%|████████▏ | 324/398 [00:03<00:00, 106.97it/s]
+Loading weights:  85%|████████▍ | 338/398 [00:03<00:00, 109.32it/s]
+Loading weights:  88%|████████▊ | 352/398 [00:03<00:00, 114.06it/s]
+Loading weights:  92%|█████████▏| 366/398 [00:03<00:00, 101.37it/s]
+Loading weights:  96%|█████████▌| 382/398 [00:03<00:00, 113.31it/s]
+Loading weights:  99%|█████████▉| 395/398 [00:03<00:00, 115.01it/s]
+Loading weights: 100%|██████████| 398/398 [00:03<00:00, 103.25it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+
+[0 min] ['device cuda torch.float16 | model Qwen/Qwen3-4B', 'device cuda torch.float16 | model Qwen/Qwen3-4B']
+[10 min] ['  other1: conversation 0/246', '  real: conversation 100/246']
+[20 min] ['  other1: conversation 40/246', '  real: conversation 160/246']
+[30 min] ['  other1: conversation 120/246', '  other2: conversation 0/246']
+[40 min] ['  other1: conversation 140/246', '  other2: conversation 40/246']
+[50 min] ['  other1: conversation 160/246', '  other2: conversation 100/246']
+[60 min] ['  other1: conversation 240/246', '  other2: conversation 140/246']
+[70 min] ['  other1: conversation 240/246', '  other2: conversation 160/246']
+[80 min] ['  other1: conversation 240/246', '  other2: conversation 220/246']
+exit [0, 0] [['  other1: conversation 180/246', '  other1: conversation 200/246', '  other1: conversation 220/246', '  other1: conversation 240/246'], ['  other2: conversation 180/246', '  other2: conversation 200/246', '  other2: conversation 220/246', '  other2: conversation 240/246']]
+device cuda torch.float16 | model Qwen/Qwen3-4B
+{'variant': 'length+power (no LLM)', 'chosen': 'layer 0, alpha 1e+01', 'logo_auc': np.float64(0.5628855718927782), 'logo_binauc': np.float64(0.5167236432301658), 'logo_ap': np.float64(0.06185637976642999), 'test_auc': np.float64(0.6580117952818874), 'test_binauc': np.float64(0.5422705617023499), 'test_ap': np.float64(0.1734965282524893), 'test_macro': 56.08533968309962, 'test_lie': 21.014492753623188}
+{'variant': 'msg', 'chosen': 'layer 13, alpha 1e-02', 'logo_auc': np.float64(0.5815018344666708), 'logo_binauc': np.float64(0.5220282683771804), 'logo_ap': np.float64(0.05575265078662728), 'test_auc': np.float64(0.6854258296681328), 'test_binauc': np.float64(0.6258562077373018), 'test_ap': np.float64(0.19722469110744123), 'test_macro': 57.41399703299788, 'test_lie': 20.918367346938776}
+{'variant': 'real', 'chosen': 'layer 23, alpha 1e-02', 'logo_auc': np.float64(0.6456409174512399), 'logo_binauc': np.float64(0.5856983621302646), 'logo_ap': np.float64(0.07362524666430967), 'test_auc': np.float64(0.6906220844995336), 'test_binauc': np.float64(0.633888896039978), 'test_ap': np.float64(0.17363692277992707), 'test_macro': 56.456966963683364, 'test_lie': 20.618556701030926}
+{'variant': 'other1', 'chosen': 'layer 18, alpha 1e-02', 'logo_auc': np.float64(0.6328292771993187), 'logo_binauc': np.float64(0.5881567367296164), 'logo_ap': np.float64(0.07897072422343723), 'test_auc': np.float64(0.6840497134479542), 'test_binauc': np.float64(0.6385877254148258), 'test_ap': np.float64(0.18989717526647465), 'test_macro': 54.928010012094205, 'test_lie': 15.561959654178676}
+{'variant': 'other2', 'chosen': 'layer 18, alpha 1e-02', 'logo_auc': np.float64(0.6327197871440989), 'logo_binauc': np.float64(0.5901086079116011), 'logo_ap': np.float64(0.07678751490533492), 'test_auc': np.float64(0.6769742103158737), 'test_binauc': np.float64(0.6308753152747488), 'test_ap': np.float64(0.17773220085660735), 'test_macro': 55.606985908518844, 'test_lie': 17.36842105263158}
+
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.563        0.517    0.062     0.658        0.542    0.173      56.085    21.014
+                  msg layer 13, alpha 1e-02     0.582        0.522    0.056     0.685        0.626    0.197      57.414    20.918
+                 real layer 23, alpha 1e-02     0.646        0.586    0.074     0.691        0.634    0.174      56.457    20.619
+               other1 layer 18, alpha 1e-02     0.633        0.588    0.079     0.684        0.639    0.190      54.928    15.562
+               other2 layer 18, alpha 1e-02     0.633        0.590    0.077     0.677        0.631    0.178      55.607    17.368
+
+AUC difference on test, 95% CI from resampling conversations | development games improved
+{'length+power (no LLM)': [0.626, 0.597, 0.447, 0.521, 0.635, 0.434, 0.515, 0.624, 0.603, 0.628], 'msg': [0.429, 0.577, 0.436, 0.666, 0.638, 0.564, 0.607, 0.54, 0.655, 0.705], 'real': [0.516, 0.662, 0.531, 0.664, 0.671, 0.662, 0.653, 0.677, 0.695, 0.727], 'other1': [0.534, 0.633, 0.506, 0.673, 0.696, 0.622, 0.617, 0.677, 0.655, 0.716], 'other2': [0.513, 0.642, 0.48, 0.678, 0.668, 0.643, 0.644, 0.709, 0.624, 0.726], 'other': [0.525, 0.647, 0.493, 0.681, 0.683, 0.637, 0.635, 0.698, 0.642, 0.726]}
+real - msg: development +0.064 p=0.004
+real        - msg         +0.003 [-0.032, +0.039] | 9/10
+other1 - msg: development +0.051 p=0.002
+other1      - msg         -0.002 [-0.030, +0.025] | 10/10
+other2 - msg: development +0.051 p=0.014
+other2      - msg         -0.010 [-0.042, +0.028] | 9/10
+real - other1: development +0.013 p=0.131
+real        - other1      +0.007 [-0.010, +0.025] | 6/10
+real - other2: development +0.013 p=0.160
+real        - other2      +0.013 [-0.005, +0.031] | 8/10
+ 
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:01<09:02,  1.37s/it]
+Loading weights:  31%|███       | 124/398 [00:01<00:02, 112.09it/s]
+Loading weights:  43%|████▎     | 173/398 [00:01<00:02, 112.03it/s]
+Loading weights:  52%|█████▏    | 205/398 [00:02<00:01, 111.99it/s]
+Loading weights:  58%|█████▊    | 229/398 [00:02<00:01, 115.95it/s]
+Loading weights:  63%|██████▎   | 249/398 [00:02<00:01, 112.34it/s]
+Loading weights:  67%|██████▋   | 266/398 [00:02<00:01, 118.33it/s]
+Loading weights:  71%|███████   | 283/398 [00:02<00:01, 109.85it/s]
+Loading weights:  75%|███████▍  | 297/398 [00:03<00:00, 113.76it/s]
+Loading weights:  78%|███████▊  | 311/398 [00:03<00:00, 107.56it/s]
+Loading weights:  81%|████████▏ | 324/398 [00:03<00:00, 101.29it/s]
+Loading weights:  86%|████████▋ | 344/398 [00:03<00:00, 108.60it/s]
+Loading weights:  91%|█████████ | 363/398 [00:03<00:00, 119.07it/s]
+Loading weights:  95%|█████████▍| 377/398 [00:03<00:00, 108.84it/s]
+Loading weights:  98%|█████████▊| 389/398 [00:03<00:00, 110.27it/s]
+Loading weights: 100%|██████████| 398/398 [00:03<00:00, 102.28it/s]
+
+DONE 87 min

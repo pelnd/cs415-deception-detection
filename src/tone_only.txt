@@ -1,0 +1,4 @@
+Tone change alone (28 Dec). GRU, dev AUC / test AUC: rhythm control .600/.600, sent_path .587/.572, tone_path .587/.589, tone_now .558/.578, pure_tone .553/.568, message .602/.645, message+rhythm .608/.645, message+tone_path .607/.637
+tone_path - rhythm -0.012 4/10 p=.432; tone_path - sent_path +0.001 p=.557; message+tone_path - message +0.006 p=.432
+Logistic, dev/test AUC, test macro/lie: T .547/.514 50.6/8.6; S .550/.555 51.3/11.8; S+T .574/.511 50.7/10.2; L .571/.667 56.2/19.1; L+T .576/.647 53.9/14.6 (L+T - L +.005 p=.625)
+RoBERTa + tone change without sentiment: Kaggle betleken/cs415-tone-only, pending

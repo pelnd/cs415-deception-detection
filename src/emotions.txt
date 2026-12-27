@@ -1,0 +1,171 @@
+code aefb1f986badf7ac same as tested: True
+emo SamLowe/roberta-base-go_emotions (17289, 28) {0: 'admiration', 1: 'amusement', 2: 'anger', 3: 'annoyance', 4: 'approval', 5: 'caring', 6: 'confusion', 7: 'curiosity', 8: 'desire', 9: 'disappointment', 10: 'disapproval', 11: 'disgust', 12: 'embarrassment', 13: 'excitement', 14: 'fear', 15: 'gratitude', 16: 'grief', 17: 'joy', 18: 'love', 19: 'nervousness', 20: 'optimism', 21: 'pride', 22: 'realization', 23: 'relief', 24: 'remorse', 25: 'sadness', 26: 'surprise', 27: 'neutral'}
+strong siebert/sentiment-roberta-large-english (17289, 2) {0: 'NEGATIVE', 1: 'POSITIVE'}
+ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2631.32it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 8553.01it/s]
+
+[0 min] {'rob0': '', 'rob1': '', 'gru0': '', 'gru1': ''}
+[10 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'g1 path_emo {5: np.float64(0.534), 10: np.float64(0.522), 20: np.float64(0.493), 30: np.fl', 'gru1': 'g2 path_emo {5: np.float64(0.635), 10: np.float64(0.684), 20: np.float64(0.69), 30: np.flo'}
+[20 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'g3 path_emo {5: np.float64(0.506), 10: np.float64(0.535), 20: np.float64(0.582), 30: np.fl', 'gru1': 'g5 path_emo {5: np.float64(0.642), 10: np.float64(0.675), 20: np.float64(0.708), 30: np.fl'}
+[30 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'g6 now_emo {5: np.float64(0.663), 10: np.float64(0.653), 20: np.float64(0.652), 30: np.flo', 'gru1': 'g7 pure_emo {5: np.float64(0.59), 10: np.float64(0.594), 20: np.float64(0.557), 30: np.flo'}
+[40 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'g8 path_strong {5: np.float64(0.544), 10: np.float64(0.682), 20: np.float64(0.745), 30: np', 'gru1': 'g9 now_emo {5: np.float64(0.588), 10: np.float64(0.586), 20: np.float64(0.587), 30: np.flo'}
+[50 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'g10 path_strong {5: np.float64(0.634), 10: np.float64(0.719), 20: np.float64(0.727), 30: n', 'gru1': 'g11 path_strong {5: np.float64(0.526), 10: np.float64(0.599), 20: np.float64(0.628), 30: n'}
+[60 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'test pure_strong {5: np.float64(0.457), 10: np.float64(0.486), 20: np.float64(0.492), 30: ', 'gru1': 'g11 message+path_emo {5: np.float64(0.679), 10: np.float64(0.679), 20: np.float64(0.601), '}
+[70 min] {'rob0': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'rob1': '- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consid', 'gru0': 'test message+path_emo {5: np.float64(0.66), 10: np.float64(0.674), 20: np.float64(0.65), 3', 'gru1': 'g11 message+path_emo {5: np.float64(0.679), 10: np.float64(0.679), 20: np.float64(0.601), '}
+===== rob0 0
+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+old_test_s4: best epoch 3 val AP 0.125 AUC 0.701 (118s)
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2605.08it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: FacebookAI/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+emo_test_s4: best epoch 5 val AP 0.110 AUC 0.665 (120s)
+
+===== rob1 0
+------+-
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+rhythm_test_s4: best epoch 3 val AP 0.091 AUC 0.701 (126s)
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2531.47it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: FacebookAI/roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+strong_test_s4: best epoch 3 val AP 0.150 AUC 0.685 (125s)
+
+===== gru0 0
+p.float64(0.634), 10: np.float64(0.719), 20: np.float64(0.727), 30: np.float64(0.728)}
+g10 message+path_strong {5: np.float64(0.719), 10: np.float64(0.715), 20: np.float64(0.709), 30: np.float64(0.685)}
+g10 now_emo {5: np.float64(0.574), 10: np.float64(0.591), 20: np.float64(0.608), 30: np.float64(0.606)}
+g10 pure_emo {5: np.float64(0.595), 10: np.float64(0.621), 20: np.float64(0.693), 30: np.float64(0.697)}
+g10 path_emo {5: np.float64(0.598), 10: np.float64(0.621), 20: np.float64(0.615), 30: np.float64(0.628)}
+g10 message+path_emo {5: np.float64(0.694), 10: np.float64(0.661), 20: np.float64(0.68), 30: np.float64(0.617)}
+test now_strong {5: np.float64(0.444), 10: np.float64(0.456), 20: np.float64(0.454), 30: np.float64(0.433)}
+test pure_strong {5: np.float64(0.457), 10: np.float64(0.486), 20: np.float64(0.492), 30: np.float64(0.499)}
+test path_strong {5: np.float64(0.454), 10: np.float64(0.534), 20: np.float64(0.529), 30: np.float64(0.529)}
+test message+path_strong {5: np.float64(0.643), 10: np.float64(0.65), 20: np.float64(0.648), 30: np.float64(0.649)}
+test now_emo {5: np.float64(0.624), 10: np.float64(0.617), 20: np.float64(0.617), 30: np.float64(0.621)}
+test pure_emo {5: np.float64(0.635), 10: np.float64(0.652), 20: np.float64(0.652), 30: np.float64(0.648)}
+test path_emo {5: np.float64(0.644), 10: np.float64(0.656), 20: np.float64(0.654), 30: np.float64(0.639)}
+test message+path_emo {5: np.float64(0.66), 10: np.float64(0.674), 20: np.float64(0.65), 30: np.float64(0.649)}
+
+===== gru1 0
+ path_strong {5: np.float64(0.44), 10: np.float64(0.521), 20: np.float64(0.536), 30: np.float64(0.622)}
+g9 message+path_strong {5: np.float64(0.563), 10: np.float64(0.589), 20: np.float64(0.591), 30: np.float64(0.61)}
+g9 now_emo {5: np.float64(0.588), 10: np.float64(0.586), 20: np.float64(0.587), 30: np.float64(0.584)}
+g9 pure_emo {5: np.float64(0.59), 10: np.float64(0.592), 20: np.float64(0.575), 30: np.float64(0.566)}
+g9 path_emo {5: np.float64(0.589), 10: np.float64(0.596), 20: np.float64(0.597), 30: np.float64(0.589)}
+g9 message+path_emo {5: np.float64(0.556), 10: np.float64(0.572), 20: np.float64(0.612), 30: np.float64(0.599)}
+g11 now_strong {5: np.float64(0.419), 10: np.float64(0.454), 20: np.float64(0.507), 30: np.float64(0.55)}
+g11 pure_strong {5: np.float64(0.55), 10: np.float64(0.621), 20: np.float64(0.618), 30: np.float64(0.627)}
+g11 path_strong {5: np.float64(0.526), 10: np.float64(0.599), 20: np.float64(0.628), 30: np.float64(0.614)}
+g11 message+path_strong {5: np.float64(0.647), 10: np.float64(0.661), 20: np.float64(0.667), 30: np.float64(0.653)}
+g11 now_emo {5: np.float64(0.619), 10: np.float64(0.62), 20: np.float64(0.63), 30: np.float64(0.638)}
+g11 pure_emo {5: np.float64(0.688), 10: np.float64(0.702), 20: np.float64(0.653), 30: np.float64(0.626)}
+g11 path_emo {5: np.float64(0.687), 10: np.float64(0.678), 20: np.float64(0.624), 30: np.float64(0.604)}
+g11 message+path_emo {5: np.float64(0.679), 10: np.float64(0.679), 20: np.float64(0.601), 30: np.float64(0.6)}
+
+=== one score of the current message alone: AUC (0.5 = useless) ===
+             score  dev_auc  games_above_half  test_auc  mean_prob
+       emo_neutral    0.454                 0     0.503      0.411
+         emo_anger    0.482                 3     0.516      0.008
+     emo_curiosity    0.484                 4     0.493      0.123
+      emo_surprise    0.485                 3     0.446      0.007
+     emo_confusion    0.487                 4     0.512      0.069
+     emo_annoyance    0.488                 3     0.530      0.026
+     emo_amusement    0.498                 5     0.426      0.029
+ emo_embarrassment    0.499                 5     0.481      0.002
+       emo_disgust    0.500                 5     0.523      0.003
+    strong_logodds    0.512                 6     0.443      0.494
+emo_disappointment    0.520                 7     0.552      0.022
+       emo_sadness    0.524                 6     0.528      0.012
+   emo_disapproval    0.527                 7     0.568      0.041
+          emo_fear    0.530                 9     0.563      0.006
+    emo_admiration    0.543                 9     0.490      0.053
+         emo_grief    0.544                 9     0.527      0.001
+   emo_realization    0.544                 8     0.560      0.022
+       emo_remorse    0.544                10     0.534      0.016
+          emo_love    0.547                10     0.512      0.010
+    emo_excitement    0.547                 9     0.475      0.010
+     emo_gratitude    0.548                 8     0.489      0.024
+   emo_nervousness    0.553                10     0.566      0.005
+      emo_approval    0.562                 8     0.564      0.144
+        emo_caring    0.563                 9     0.579      0.026
+           emo_joy    0.569                 9     0.470      0.020
+         emo_pride    0.575                 9     0.532      0.001
+        emo_relief    0.581                 9     0.538      0.003
+      emo_optimism    0.585                 9     0.604      0.061
+        emo_desire    0.586                10     0.601      0.024
+RoBERTa msg     dev AUC 0.613 binAUC 0.564 | test (5 seeds) AUC 0.705 seeds 0.692+-0.015 binAUC 0.642 AP 0.214 macro 57.7 lie 20.7
+RoBERTa rhythm  dev AUC 0.613 binAUC 0.556 | test (5 seeds) AUC 0.713 seeds 0.681+-0.013 binAUC 0.657 AP 0.225 macro 54.4 lie 13.4
+RoBERTa old     dev AUC 0.632 binAUC 0.583 | test (5 seeds) AUC 0.691 seeds 0.678+-0.017 binAUC 0.640 AP 0.198 macro 54.7 lie 14.2
+RoBERTa strong  dev AUC 0.624 binAUC 0.578 | test (5 seeds) AUC 0.700 seeds 0.683+-0.008 binAUC 0.633 AP 0.220 macro 54.0 lie 12.5
+RoBERTa emo     dev AUC 0.588 binAUC 0.555 | test (5 seeds) AUC 0.699 seeds 0.671+-0.011 binAUC 0.639 AP 0.196 macro 56.0 lie 17.4
+small   now_strong           dev AUC 0.502 binAUC 0.516 | test AUC 0.433 binAUC 0.455 [0.51, 0.483, 0.444, 0.549, 0.53, 0.469, 0.537, 0.427, 0.52, 0.55]
+small   pure_strong          dev AUC 0.619 binAUC 0.572 | test AUC 0.499 binAUC 0.508 [0.443, 0.626, 0.523, 0.715, 0.599, 0.665, 0.689, 0.631, 0.672, 0.627]
+small   path_strong          dev AUC 0.602 binAUC 0.561 | test AUC 0.529 binAUC 0.540 [0.441, 0.598, 0.495, 0.586, 0.596, 0.684, 0.741, 0.536, 0.728, 0.614]
+small   message+path_strong  dev AUC 0.608 binAUC 0.567 | test AUC 0.648 binAUC 0.593 [0.546, 0.596, 0.504, 0.57, 0.607, 0.576, 0.718, 0.591, 0.709, 0.667]
+small   now_emo              dev AUC 0.587 binAUC 0.546 | test AUC 0.621 binAUC 0.558 [0.559, 0.586, 0.484, 0.603, 0.637, 0.577, 0.626, 0.584, 0.574, 0.638]
+small   pure_emo             dev AUC 0.616 binAUC 0.577 | test AUC 0.652 binAUC 0.618 [0.52, 0.68, 0.511, 0.683, 0.611, 0.557, 0.73, 0.592, 0.621, 0.653]
+small   path_emo             dev AUC 0.615 binAUC 0.581 | test AUC 0.656 binAUC 0.618 [0.522, 0.684, 0.535, 0.675, 0.65, 0.576, 0.688, 0.596, 0.621, 0.604]
+small   message+path_emo     dev AUC 0.631 binAUC 0.596 | test AUC 0.650 binAUC 0.615 [0.581, 0.643, 0.574, 0.696, 0.637, 0.562, 0.791, 0.612, 0.617, 0.601]
+rob_rhythm - rob_msg: dev +0.000 5/10 p=0.922 | test +0.008 [-0.009, +0.024]
+rob_old - rob_msg: dev +0.019 7/10 p=0.084 | test -0.014 [-0.060, +0.030]
+rob_strong - rob_msg: dev +0.011 8/10 p=0.193 | test -0.005 [-0.021, +0.009]
+rob_emo - rob_msg: dev -0.025 2/10 p=0.020 | test -0.007 [-0.031, +0.022]
+rob_old - rob_rhythm: dev +0.019 7/10 p=0.232 | test -0.021 [-0.060, +0.014]
+rob_strong - rob_rhythm: dev +0.011 7/10 p=0.557 | test -0.013 [-0.029, +0.002]
+rob_emo - rob_rhythm: dev -0.025 3/10 p=0.064 | test -0.014 [-0.036, +0.011]
+rob_emo - rob_old: dev -0.044 0/10 p=0.002 | test +0.007 [-0.032, +0.053]
+ 
+DONE 79 min

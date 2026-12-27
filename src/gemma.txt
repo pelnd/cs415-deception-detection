@@ -1,0 +1,33 @@
+anahtar okundu
+model: gemma-4-31b-it
+toplam 1440 | hazir 0 | kalan 1440
+[6 dk] 60/1440
+[13 dk] 120/1440
+[19 dk] 180/1440
+[26 dk] 240/1440
+[32 dk] 300/1440
+[37 dk] 360/1440
+[44 dk] 420/1440
+[50 dk] 480/1440
+[54 dk] 540/1440
+[60 dk] 600/1440
+[66 dk] 660/1440
+[72 dk] 720/1440
+[78 dk] 780/1440
+[84 dk] 840/1440
+[92 dk] 900/1440
+[98 dk] 960/1440
+[103 dk] 1020/1440
+[109 dk] 1080/1440
+[115 dk] 1140/1440
+[121 dk] 1200/1440
+[125 dk] 1260/1440
+[130 dk] 1320/1440
+[137 dk] 1380/1440
+[150 dk] 1440/1440
+cevaplanan 1440 / 1440 | cevapsiz kalan ornek hata: []
+sunucu cevap kodlari: {200: 1440, 503: 1091, 429: 1048} | sure 149.5 dk
+         model context  lies  truths  test_auc  test_binauc  test_ap_reweighted  mean_p_lie  mean_p_truth  share_zero
+gemma-4-31b-it     msg   240     480     0.503        0.504               0.088       6.146         5.583       0.000
+gemma-4-31b-it    full   240     480     0.617        0.601               0.118      26.508        15.979       0.004
+context gain (full - msg): +0.114 [+0.063, +0.157]

@@ -1,0 +1,134 @@
+LoRA msg: 3 seeds
+LoRA full_moves: 3 seeds
+LoRA inbox: 2 seeds
+
+=== A. LLM reading (Qwen3-4B, frozen): AUC per held-out development game ===
+                          g1     g2     g3     g5     g6     g7     g8     g9    g10    g11   mean
+length+power (no LLM)  0.626  0.597  0.447  0.521  0.635  0.434  0.515  0.624  0.603  0.628  0.563
+msg                    0.429  0.577  0.436  0.666  0.638  0.564  0.607  0.540  0.655  0.705  0.582
+last5                  0.540  0.643  0.485  0.659  0.682  0.582  0.594  0.644  0.666  0.717  0.621
+full                   0.520  0.662  0.532  0.667  0.671  0.657  0.656  0.675  0.690  0.729  0.646
+full_moves             0.519  0.670  0.524  0.659  0.675  0.652  0.652  0.685  0.687  0.725  0.645
+everything             0.531  0.668  0.542  0.672  0.670  0.667  0.665  0.682  0.697  0.723  0.652
+inbox                  0.513  0.632  0.477  0.625  0.703  0.602  0.621  0.656  0.639  0.718  0.619
+
+=== B. Planned comparisons (dev: Wilcoxon over 10 games, Holm; test: bootstrap over conversations) ===
+                  comparison  dev_gain games_up      p  p_holm  dev_binauc  test_gain               ci
+ msg - length+power (no LLM)    0.0186     6/10 0.5566  1.0000      0.0050     0.0271 [-0.014, +0.064]
+                 last5 - msg    0.0396     8/10 0.0195  0.1172      0.0598    -0.0023 [-0.028, +0.022]
+                  full - msg    0.0644    10/10 0.0020  0.0156      0.0648     0.0035 [-0.032, +0.039]
+                full - last5    0.0248     8/10 0.0371  0.1855      0.0050     0.0058 [-0.022, +0.036]
+           full_moves - full   -0.0012     3/10 0.6250  1.0000      0.0004    -0.0045 [-0.011, +0.002]
+     everything - full_moves    0.0069     6/10 0.0840  0.2520      0.0086    -0.0091 [-0.018, -0.000]
+          inbox - full_moves   -0.0261     1/10 0.0098  0.0684     -0.0081    -0.0034 [-0.026, +0.018]
+full - length+power (no LLM)    0.0830     9/10 0.0371  0.1855      0.0698     0.0306 [-0.012, +0.067]
+
+=== C. Fine-tuned LLM (Qwen3-1.7B, LoRA): test games ===
+msg              seeds [0.648, 0.649, 0.635] ensemble AUC 0.653 binAUC 0.615 AP 0.151
+full_moves       seeds [0.684, 0.674, 0.673] ensemble AUC 0.684 binAUC 0.642 AP 0.158
+inbox            seeds [0.625, 0.638] ensemble AUC 0.636 binAUC 0.598 AP 0.135
+LoRA full_moves - LoRA msg: +0.027 [-0.040, +0.099]
+LoRA inbox - LoRA full_moves: -0.047 [-0.072, -0.018]
+LoRA full_moves - length+power: +0.021 [-0.044, +0.082]
+exploratory: LoRA full_moves + reading full, averaged: test AUC 0.699
+
+=== D. Fine-tuned RoBERTa ensembles: test games ===
+all       AUC 0.678 binAUC 0.647
+aux       AUC 0.654 binAUC 0.610
+base      AUC 0.672 binAUC 0.640
+tapt_aux  AUC 0.659 binAUC 0.614
+tapt      AUC 0.664 binAUC 0.622
+RoBERTa all - base: +0.007 [-0.006, +0.019]
+RoBERTa aux - base: -0.018 [-0.038, +0.003]
+RoBERTa tapt_aux - base: -0.011 [-0.048, +0.026]
+RoBERTa tapt - base: -0.007 [-0.041, +0.030]
+
+=== E. AUC by test game and by message length ===
+length+power     {'game 4': 0.629, 'game 12': 0.722} | short->long bins [0.565, 0.405, 0.455, 0.541, 0.626]
+reading msg      {'game 4': 0.686, 'game 12': 0.65} | short->long bins [0.635, 0.541, 0.685, 0.624, 0.615]
+reading full     {'game 4': 0.694, 'game 12': 0.655} | short->long bins [0.587, 0.592, 0.702, 0.657, 0.606]
+LoRA msg         {'game 4': 0.672, 'game 12': 0.568} | short->long bins [0.626, 0.556, 0.645, 0.638, 0.611]
+LoRA full_moves  {'game 4': 0.659, 'game 12': 0.73} | short->long bins [0.666, 0.611, 0.679, 0.682, 0.574]
+
+=== F. Examples from the test games (percentile = share of test messages ranked less suspicious) ===
+
+-- lies caught with high confidence
+* game 4 Spring 1901 italy->turkey | LIE | receiver label: True | full 100, msg-only 99
+    before: turkey: Hey Italy, how's things? I'm hoping that we can build a good relationship in this one. Have you heard from Austria?
+    MESSAGE: Hey Turkey, Austria floated the idea of joint expansion into the Balkans. I'm not super interested in heading that way so not planning on supporting them
+* game 4 Fall 1902 turkey->austria | LIE | receiver label: True | full 100, msg-only 78
+    before: austria: Russia and I haven't been in contact since I first betrayed him. May I ask who told you this?
+    MESSAGE: Italy was suggesting it more than saying it but they got me a bit paranoid anyway
+* game 4 Spring 1901 germany->turkey | LIE | receiver label: True | full 99, msg-only 87
+    before: turkey: Well he has told me he wants to attack Austria. And Austria has told me that he told them that he wanted to attack me. If either of those are true then a 3 unit south start seems likely.
+    MESSAGE: Hm understood. I think either way it might be in your best interests to jump on Russia. I can't right away but I can come help you later in the game
+* game 4 Spring 1901 france->turkey | LIE | receiver label: True | full 99, msg-only 92
+    before: france: I've heard from Russia and it seemed like he was a solid player and would probably be a good ally for you. The Russia Turkey alliance is one of the strongest on the board. As France it would be [...]
+    MESSAGE: Also, sorry for the weird communication times. I've been in and out since it was a super busy day today and actually missed some of your questions. I'd love to share as much info on our neighbors and I've heard from almost everyone
+* game 4 Spring 1901 russia->turkey | LIE | receiver label: False | full 99, msg-only 99
+    before: russia: Hi Turkey! I would love to have a good relationship between our two great countries! Are you up for blitzing Austria? Looking forwards to a great game with you! -Russia
+    MESSAGE: I think we should leave the Black Sea as a DMZ, as I would like to 100% ensure I get Rum and I'm worried about Austria taking it. So if we can agree to leave it as a DMZ I can move my fleet to rum
+* game 4 Fall 1903 turkey->italy | LIE | receiver label: False | full 99, msg-only 60
+    before: italy: Would you be able to support me into Gre?
+    MESSAGE: I cant support you into Greece, but I can support you into TRI in the fall
+
+-- lies missed completely
+* game 4 Fall 1901 england->germany | LIE | receiver label: True | full 1, msg-only 1
+    before: england: He may very well test my loyalty and let me try to bounce out of Denmark first, but he offered to march to Munich if I bounced you
+    MESSAGE: Btw have you talked to Italy?
+* game 4 Fall 1902 france->england | LIE | receiver label: True | full 3, msg-only 16
+    before: england: Germany thinks I'm going to turn on you for belgium.
+    MESSAGE: Is he giving you Belgium right now?
+* game 4 Winter 1901 england->germany | LIE | receiver label: True | full 5, msg-only 71
+    before: germany: But he attacked me so I'm moving in
+    MESSAGE: Alright that sounds good. Do you want me to move into Brest?
+* game 4 Fall 1903 russia->france | LIE | receiver label: True | full 8, msg-only 80
+    before: russia: Rn I'm just laughing at Austria and turkey
+    MESSAGE: Turkey had such a good chance to stab Austria, he could have gotten two of their territories and put them out of the game, but instead he continues his war with Austria against me and they can't even capture any territories 😂.
+* game 4 Fall 1906 france->russia | LIE | receiver label: NOANNOTATION | full 10, msg-only 72
+    before: russia: 1 minute
+    MESSAGE: That's a reasonable position to take- I can give you one back for sure. Though maybe it makes more sense to support you to Edinburgh for a similar effect and not having me move to Silesia?
+* game 4 Fall 1902 russia->france | LIE | receiver label: True | full 13, msg-only 4
+    before: russia: God
+    MESSAGE: Sorry for the all the messages
+
+-- false alarms: honest but ranked very suspicious
+* game 12 Fall 1901 italy->france | TRUTH | receiver label: False | full 100, msg-only 92
+    before: italy: Oh, gdi. Now I have to tell a truth that sounds like the most cliched lie in the game: my order update didn't take, I wasn't intending to go to Piedmont. Yes, I know it sounds ridiculous, but in [...]
+    MESSAGE: Good news is that with your opinion this is more of an opportunity than a disaster (I'd still rather be in Tyrolia where I'm *supposed* to be) - I can bounce you in Mars to help keep you in Burgundy, or if you tell me to eff off, I can move back up to Tyrolia
+* game 12 Fall 1902 germany->turkey | TRUTH | receiver label: True | full 100, msg-only 82
+    before: turkey: Wait, so why are you attacking both France and England at the same time? That seems... dangerous?
+    MESSAGE: I wasn't attacking them, I had non-aggression with them and I had assumed they would've been preoccupied with Russia at least for a few years. I think I can kick out their army in Holland, and from there I guess we'll see what happens.
+* game 12 Fall 1901 italy->france | TRUTH | receiver label: False | full 100, msg-only 99
+    before: france: Thanks, let's have a good game!
+    MESSAGE: Oh, gdi. Now I have to tell a truth that sounds like the most cliched lie in the game: my order update didn't take, I wasn't intending to go to Piedmont. Yes, I know it sounds ridiculous, but in this case true.
+* game 12 Fall 1903 france->italy | TRUTH | receiver label: True | full 100, msg-only 98
+    before: italy: Oh, I'm fine, and highly amused I wouldn't mind being the mover into Munich, though.
+    MESSAGE: I don't think I'm going for munich this turn but you can give it a shot
+* game 4 Spring 1901 france->turkey | TRUTH | receiver label: True | full 100, msg-only 99
+    before: france: I don't have much info right now unfortunately. Our countries definitely compliment eachother through
+    MESSAGE: I've heard from Russia and it seemed like he was a solid player and would probably be a good ally for you. The Russia Turkey alliance is one of the strongest on the board. As France it would be a natural for me to help you with that as I am on the other side of the board
+* game 4 Spring 1905 turkey->austria | TRUTH | receiver label: True | full 100, msg-only 80
+    before: austria: Honestly, at this point I don't even know. Fancied a little shake up as the game was getting a bit stale
+    MESSAGE: Yeah I get that. If you can convince Russia to worry about the main threat - France. Call a truce and you and I can both try and hold France back. If not, I will obviously just help France take it out for the price of my survival. I don't really mind either way
+
+-- lies that only the conversation reveals (full >> msg-only)
+* game 4 Fall 1901 italy->russia | LIE | receiver label: True | full 80, msg-only 1
+    before: russia: Germany(who says is allied with Austria) is telling me that they are planning on attacking you
+    MESSAGE: Appreciate the heads up also
+* game 4 Fall 1901 germany->france | LIE | receiver label: True | full 78, msg-only 0
+    before: france: I am concerned over you getting 3 builds and would be a lot more comfortable with that arrangement if you build 2 fleets
+    MESSAGE: To be honest I haven't thought about builds. I'll build completely contingent on how everyone around me is postured. If you're not in position and russias not in a position to attack me considering two fleets is a lot more viable
+* game 12 Winter 1902 turkey->austria | LIE | receiver label: True | full 79, msg-only 4
+    before: austria: All sounds good to me. My initial train of thought is, you should do a supported attack on Ionian, while I send my fleet to Apulia. That cuts any chance of that fleet supporting Venice, and [...]
+    MESSAGE: That sounds good, sure. If Apu-Nap happens, then you're *in* Apu, which is fine, as it can support follow-on movements to Venice as well.
+* game 4 Fall 1905 russia->austria | LIE | receiver label: NOANNOTATION | full 71, msg-only 6
+    before: russia: hey, any plans for this turn?
+    MESSAGE: ig ur prob going for bul, correct> Do you mind if I have RUM? I would support you into bul from there if u did't get it this turn
+* game 4 Spring 1901 germany->austria | LIE | receiver label: True | full 77, msg-only 14
+    before: austria: Probably best to just stay on alert at the moment and respond to any threats as they arise
+    MESSAGE: Yeah sounds like a good plan :)
+* game 12 Fall 1903 france->austria | LIE | receiver label: True | full 84, msg-only 22
+    MESSAGE: Hi Austria, good job fending off Italy's attack
+
+DONE
