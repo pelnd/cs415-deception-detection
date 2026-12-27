@@ -69,6 +69,16 @@ score(test["is_lie"], predictions)   # predictions: 0 or 1 for each message
 
 Optional: politeness features (needs 1), feeding into 12 and 16.
 
+**After the progress report** *(draft, to be discussed)*
+- [x] 23. Length-controlled sentiment
+- [x] 24. New tone-change features
+- [x] 25. Logistic regression with the new features
+- [ ] 26. Per-game and precision / recall results on test
+- [ ] 27. RoBERTa without sentiment, with the new tone change
+- [ ] 28. RoBERTa with a longer context
+- [ ] 29. Run RoBERTa with leave-one-game-out
+- [ ] 30. Try an LSTM model
+
 ## Where things are
 
 | Path | What |
@@ -76,6 +86,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 | `src/data_loader.py`, `src/scoring.py` | shared loader and scorer (steps 1–2) |
 | `src/03_dataset_stats.ipynb` | step 3 |
 | `src/test.ipynb` | steps 4–20 and 22, with results and conclusions |
+| `src/test_post_progress/` | steps 23–25: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
 | `src/test/` | helper modules, one per part: `baselines.py` (4–5), `sentiment.py` (6, 8), `folds.py` (9), `tone.py` (10), `lr_models.py` (12), `finetune.py` (13–17), `results.py` (18–19), `figures.py` (20) |
 | `figures/` | report figures, PNG and PDF (step 20) |
 | `report/` | progress report in LaTeX (IEEE two-column): `main.tex`, `references.bib`, built `main.pdf`; build with `latexmk -pdf main.tex` from `report/` |
@@ -89,22 +100,6 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 4. Run `src/test.ipynb` from `src/`. VADER and RoBERTa sentiment are computed on first use and cached in `cache/`; figures are written to `figures/`.
 
 GPU runs are not bit-for-bit reproducible, so re-running step 3 gives slightly different numbers (about ±1 F1 per seed).
-
-## Pre-progress plan
-
-<table>
-  <tr><th>Block 1</th><th>Block 2</th><th>Block 3</th></tr>
-  <tr>
-    <td>4. Majority + bag-of-words baselines<br>5. Learning curve</td>
-    <td>6. VADER sentiment<br>7. Mann–Whitney test (H1)</td>
-    <td>8. RoBERTa sentiment<br>9. Leave-one-game-out CV folds</td>
-  </tr>
-  <tr><td></td><td align="center">10. Tone-change features<br><i>(after blocks 2 and 3)</i></td><td></td></tr>
-</table>
-
-**Then:** 11. Decide if the signal is weak and discuss how to continue.
-
-**Maybe:** 12. Logistic regression on sentiment only, then + tone change (H2).
 
 ## Out of scope (only if time is left)
 
