@@ -1,0 +1,9 @@
+Kaggle run cs415-control-llama, Meta-Llama-3.1-8B-Instruct, 183 min. AUC over 10 held-out development games / test games
+length+power .563 / .658   message .593 / .697   real chat .659 / .706   other1 .647 / .689   other2 .653 / .684
+per game (1 2 3 5 6 7 8 9 10 11)
+msg    0.429 0.600 0.461 0.643 0.663 0.541 0.601 0.622 0.665 0.710
+real   0.534 0.678 0.518 0.680 0.725 0.663 0.684 0.687 0.678 0.745
+other1 0.504 0.634 0.523 0.681 0.705 0.646 0.672 0.701 0.676 0.724
+other2 0.548 0.663 0.517 0.699 0.690 0.655 0.649 0.717 0.646 0.749
+development, Wilcoxon: real - msg +0.066 10/10 p=.002 | other1 - msg +0.053 10/10 p=.002 | other2 - msg +0.060 9/10 p=.004 | real - other1 +0.013 7/10 p=.064 | real - other2 +0.006 6/10 p=.432
+test, 95% CI: real - msg +0.008 [-0.031, +0.048] | real - other1 +0.016 [-0.000, +0.032] | real - other2 +0.021 [+0.001, +0.041]

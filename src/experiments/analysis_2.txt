@@ -1,0 +1,90 @@
+saved api_gemma-4-31b-it_nothink.jsonl 1440
+msg seeds 3
+full_moves seeds 3
+
+=== check ===
+               model  dev_auc  test_auc
+        length+power    0.563     0.658
+LLM reading, message    0.582     0.685
+LLM reading, history    0.646     0.690
+        RoBERTa base    0.563     0.668
+      RoBERTa social    0.582     0.673
+trained LLM, message      NaN     0.652
+trained LLM, history      NaN     0.684
+
+=== 3. combinations (vs LLM reading, history) ===
+                  combination  dev_auc games_better     p  test_auc  test_gain               ci  test_ap  test_macro  test_lie
+         LLM reading, history    0.646         0/10 1.000     0.690      0.000 [+0.000, +0.000]    0.174      55.988    19.298
+               reading+length    0.622         1/10 0.049     0.690      0.000 [-0.016, +0.019]    0.179      56.178    19.310
+         reading+RoBERTa base    0.623         1/10 0.004     0.711      0.020 [-0.021, +0.054]    0.191      55.128    15.528
+       reading+RoBERTa social    0.640         4/10 0.625     0.706      0.016 [-0.017, +0.042]    0.206      57.821    21.951
+reading+RoBERTa social+length    0.630         4/10 0.160     0.703      0.013 [-0.014, +0.035]    0.213      58.380    23.684
+chosen on development games: reading+RoBERTa social
+exploratory, test only: reading+RoBERTa social + trained LLM: AUC 0.713 AP 0.194 | vs length+power +0.055 [-0.004, +0.103]
+reading+RoBERTa social vs length+power on test +0.048 [-0.009, +0.095]
+rank correlation of models on test:
+                      length+power  LLM reading, message  LLM reading, history  RoBERTa base  RoBERTa social  trained LLM, message  trained LLM, history
+length+power                  1.00                  0.65                  0.63          0.28            0.33                  0.29                  0.39
+LLM reading, message          0.65                  1.00                  0.72          0.26            0.34                  0.63                  0.51
+LLM reading, history          0.63                  0.72                  1.00          0.39            0.42                  0.48                  0.77
+RoBERTa base                  0.28                  0.26                  0.39          1.00            0.91                  0.18                  0.46
+RoBERTa social                0.33                  0.34                  0.42          0.91            1.00                  0.25                  0.46
+trained LLM, message          0.29                  0.63                  0.48          0.18            0.25                  1.00                  0.46
+trained LLM, history          0.39                  0.51                  0.77          0.46            0.46                  0.46                  1.00
+
+=== 1. models vs human receivers (only messages the receiver labelled) ===
+
+development: 13308 messages, 595 lies (4.5%). Humans suspected 613; 69 of these were lies: precision 11.3%, recall 11.6%
+model (flags as many as humans)  precision%  recall%  lies_caught_that_fooled_humans  of  auc_fooling_lies  auc_noticed_lies
+                   length+power       6.362    6.555                              37 526             0.594             0.535
+           LLM reading, message       6.852    7.059                              38 526             0.527             0.586
+           LLM reading, history       8.809    9.076                              47 526             0.602             0.685
+                   RoBERTa base       5.873    6.050                              29 526             0.541             0.510
+                 RoBERTa social       4.731    4.874                              27 526             0.549             0.574
+                 reading+length       7.178    7.395                              42 526             0.614             0.635
+           reading+RoBERTa base      10.767   11.092                              58 526             0.586             0.617
+         reading+RoBERTa social       7.993    8.235                              40 526             0.594             0.648
+  reading+RoBERTa social+length       7.504    7.731                              40 526             0.607             0.628
+
+test: 2475 messages, 207 lies (8.4%). Humans suspected 165; 42 of these were lies: precision 25.5%, recall 20.3%
+model (flags as many as humans)  precision%  recall%  lies_caught_that_fooled_humans  of  auc_fooling_lies  auc_noticed_lies
+                   length+power      16.364   13.043                              22 165             0.631             0.696
+           LLM reading, message      24.242   19.324                              31 165             0.664             0.752
+           LLM reading, history      18.788   14.976                              25 165             0.680             0.772
+                   RoBERTa base      20.606   16.425                              26 165             0.651             0.719
+                 RoBERTa social      24.848   19.807                              30 165             0.648             0.727
+           trained LLM, message      18.182   14.493                              24 165             0.645             0.686
+           trained LLM, history      18.788   14.976                              20 165             0.677             0.769
+                 reading+length      20.000   15.942                              26 165             0.671             0.765
+           reading+RoBERTa base      24.848   19.807                              32 165             0.694             0.785
+         reading+RoBERTa social      24.848   19.807                              31 165             0.684             0.783
+  reading+RoBERTa social+length      24.242   19.324                              30 165             0.676             0.776
+    + trained LLM (exploratory)      24.242   19.324                              30 165             0.696             0.803
+precision, chosen combination - humans: [-0.085, +0.098]
+
+=== 2. share of real lies among the most suspicious N ===
+by chance: development 4.4%, test 8.8%
+                        model  dev@20  dev@50  dev@100  dev@200  test@20  test@50  test@100  test@200
+                 length+power     0.0     0.0      5.0      3.0     45.0     38.0      21.0      19.0
+         LLM reading, message     5.0     8.0      6.0      6.0     45.0     32.0      29.0      25.0
+         LLM reading, history    10.0    10.0      7.0      9.0     25.0     36.0      27.0      20.5
+                 RoBERTa base     0.0     2.0      2.0      4.5     20.0     18.0      22.0      22.0
+               RoBERTa social     5.0     8.0      7.0      4.5     35.0     32.0      31.0      26.0
+         trained LLM, message     NaN     NaN      NaN      NaN     20.0     24.0      21.0      19.0
+         trained LLM, history     NaN     NaN      NaN      NaN     30.0     26.0      21.0      18.5
+               reading+length    10.0     6.0      5.0      3.5     45.0     40.0      21.0      21.0
+         reading+RoBERTa base     0.0     8.0      9.0     10.5     25.0     32.0      26.0      25.5
+       reading+RoBERTa social     0.0     4.0      6.0      8.0     50.0     34.0      34.0      26.0
+reading+RoBERTa social+length     0.0     6.0      5.0      4.0     55.0     40.0      33.0      26.0
+  + trained LLM (exploratory)     NaN     NaN      NaN      NaN     45.0     36.0      26.0      23.0
+
+lies that fooled the receiver but rank highest for the chosen combination:
+* game 12 Spring 1901 germany->france (top 0.1%): Based on what I've heard so far (I have a suspicion England might try for either Holland or Belgium). I'm gonna go for a pretty conservative start (Kiel --> Denmark, Berlin --> Kiel, Munich Hold). Do you want to agree th
+* game 4 Spring 1907 russia->austria (top 0.3%): Hey austria. Long time no see. Sorry for the stab earlier. I think we should try to work together to stop france from winning; if we work together we can stop france from getting 3 more centers, and then we will all win 
+* game 4 Spring 1906 russia->austria (top 0.4%): Hey, I'm assuming our alliance is over? I wanted to keep it going but didn't get anything from you.... If you want to I think furthering our alliance would still work, and I could help you fight france and also give u ru
+* game 12 Spring 1901 germany->russia (top 0.4%): Hello! I'm looking forward to a fun game as well. I usually see good things happen when Russia and Germany work together, so I hope we can both help each other in our initial plans. I'm assuming you're gonna try and atta
+* game 4 Spring 1907 russia->austria (top 0.7%): I know you probably don't want to work with me, but if you want for it to be a win (including you) then we should definitly work together
+* game 4 Spring 1901 germany->england (top 0.9%): Alright. We'll leave it for now. I was hoping to get you into brest as soon as possible and then me into Paris and then decide from there? Likely you in Iberia and me in Marseilles but I don't want to count our chickens 
+* game 4 Spring 1901 italy->turkey (top 1.1%): Hey Turkey, Austria floated the idea of joint expansion into the Balkans. I'm not super interested in heading that way so not planning on supporting them
+* game 12 Spring 1901 france->germany (top 1.1%): I'm considering playing fairly aggressive against England and cutting them off at the pass in 1901, your support for that would be very helpful.
+DONE

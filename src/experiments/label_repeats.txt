@@ -1,0 +1,6 @@
+exact repeats: 15, with at least one lie: 5, label changed: 4
+game 12 england -> france: lie=1 then lie=0 | Sounds like a solid plan to me | next message: Alright, so I'll try to get Bel this turn, can I get your support for that?
+game 4 france -> england: lie=1 then lie=0 | Is he giving you Belgium right now? | next message: I don't think it's possible for him to give you Belgium unless he makes some wacky moves into the Helgoland Blight and to Holland
+game 4 france -> turkey: lie=1 then lie=0 | Do you have any Intel on Germany or England? | next message: What are you building?
+game 7 italy -> germany: lie=1 then lie=1 | I'm okay with that. | next message: Ummm... a juggernaut means Russia and Turkey hold their alliance above an alliance with Austria or Italy. Russia confirmed in chat
+game 2 austria -> germany: lie=1 then lie=0 | England, like two lines.  Italy a bunch, Turkey a little, Russia a little | next message: I just accidentally lied to you so I'm resending as the truth lolll. This emoji thing sucks at times
