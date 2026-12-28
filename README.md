@@ -33,6 +33,30 @@ score(test["is_lie"], predictions)   # predictions: 0 or 1 for each message
 - Each message has two labels: the sender's ("this is a lie") and the receiver's ("I think this is a lie"). We always predict the **sender's** label.
 - Tuning (settings, the cutoff for calling a message a lie) is done on the validation game or with leave-one-game-out. The test games are kept for the final results only, so they stay a fair comparison with Peskov.
 
+## Where things stand after the progress report
+
+### Plans in the progress report
+
+1. **Taking the go/no-go decision**: whether to continue with the classifiers, or to narrow the final report to a statistical analysis of sentiment in lies.
+   - → Currently sentiment contributes very little, but the change of sentiment gives us something and we can work with that. Progress report v1 also tended to continue.
+2. **Removing the length confound from the evaluation**: to separate what sentiment and tone add *on top of* length.
+   - *Feedback:* make the length-controlled comparisons central in the final report.
+   - *Progress report:* give RoBERTa length as an input too, so one can compare (text + L + S + T), (text + L), (text + S + T) and such in RoBERTa.
+   - Other explorations for length control: length-controlled sentiment scores and their correlations with lies (23); tone change built on those scores, checked the same way (24); logistic regression with the length baseline, trying (L+S) and (L+S+T) (25).
+3. **More robust model selection**: better cutoffs and RoBERTa with LOGO.
+   - *Feedback:* report per-game results or a reduced leave-one-game-out run so the H3/H4 conclusions do not rest on that one game.
+   - Options: **a) Full:** every model, 10 games × 5 seeds, about 150 runs, roughly 10 hours on a GPU. **b) Enough for H3/H4:** models (c), (d) and (e), 10 games × 1 seed, roughly 2 hours. **c) Best model only:** 10 games × 1–2 seeds, about 1 hour; fixes the cutoff, but doesn't test H3/H4.
+4. **Relative and two-sided tone change**: notebook 24 shows this makes no difference, but what makes a difference is comparing the sender with **their own** earlier messages to that player, and not their whole game or 5 messages only.
+   - → So try the RoBERTa model with the new tone-change features, and apply that to the LOGO run if it seems to help. Even if not, using this tone-change feature might be a better idea.
+5. **Politeness** *(optional)*: Niculae saw betrayers become *less polite* right before attacking, which resembles the drop in tone we found before lies. Politeness scores count strategies like "please" or hedges, and longer messages contain more of them, so it would need the same length-controlled checks as notebooks 23–24.
+   - → It makes sense to still leave it optional.
+
+### Other directions to explore
+
+- **RoBERTa with length and the new tone change, but no sentiment.** Previous results show sentiment only hurt RoBERTa, while tone change reversed the damage. What if sentiment did not hurt in the first place?
+- **RoBERTa with a longer context.** 5 messages is very short. It might be the difference between our RoBERTa and Peskov's LSTM. Can we increase the 5-message limit?
+- **Our own LSTM.** Adding tone change / sentiment to Peskov's model could maybe increase its performance.
+
 ## A rough idea of the steps
 
 **Setup**
@@ -74,10 +98,11 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 24. New tone-change features
 - [x] 25. Logistic regression with the new features
 - [ ] 26. Per-game and precision / recall results on test
-- [ ] 27. RoBERTa without sentiment, with the new tone change
-- [ ] 28. RoBERTa with a longer context
-- [ ] 29. Run RoBERTa with leave-one-game-out
-- [ ] 30. Try an LSTM model
+- [ ] 27. RoBERTa experiments
+  - with length and the new tone change, no sentiment
+  - with a longer context
+  - with leave-one-game-out
+- [ ] 28. Try an LSTM model
 
 ## Where things are
 
