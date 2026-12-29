@@ -110,7 +110,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [ ] 27. RoBERTa experiments
   - with length and the new tone change, no sentiment *(done on validation)*
   - with a longer context *(done on validation)*
-  - with leave-one-game-out
+  - with leave-one-game-out *(done: L_long and LT_long, notebook 27)*
 - [ ] 28. Try an LSTM model
 
 ## How the models are doing
@@ -132,10 +132,22 @@ The ensemble val AP of (c)–(e) is not computed yet: it needs the saved predict
 
 For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, human receivers 58.1 / 22.5, bag of words + power 54.7 / 19.8, length-only logistic regression 55.8 / 17.4.
 
-- **Longer context** is the clearest gain so far.
+- **Longer context** is the clearest gain on validation.
 - **New tone change** helps with the short context, not with the long one.
 - **Sentiment** adds nothing.
 - L matches the old model (c) on validation (7.9 vs 8.0), so old and new are comparable.
+
+**Leave-one-game-out** (notebook 27): across the 10 development games, the long-context gain mostly disappears.
+
+| | L_long | LT_long | Chance |
+|---|---|---|---|
+| Held-out AP, mean over games | 7.7 | 7.7 | ≈ 5.1 |
+| Held-out AP, pooled | 5.3 | 5.2 | 4.4 |
+| Macro F1 / lie F1, pooled | 51.4 / 8.0 | 51.4 / 7.6 | |
+
+- Only modestly above chance across games; games differ a lot.
+- Tone change adds nothing with the long context (better in 4 of 10 games).
+- The length-only logistic regression does better under leave-one-game-out (53.4 / 12.3, notebook 25).
 
 ## Where things are
 
