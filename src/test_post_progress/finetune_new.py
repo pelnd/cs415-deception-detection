@@ -13,6 +13,10 @@ Same model and training as finetune.py. What is new:
     test          predicted and saved, but NOT scored or shown unless --show_test.
                   Setups are compared on validation; test is scored once, at the end.
     --check       build the data and features, print a summary and stop (no model).
+    --holdout G   leave-one-game-out fold on the 10 development games (train + val); the test
+                  games are not used at all. Game G is held out and scored; the next game in
+                  order is the validation game (best epoch and cutoff); the other 8 are trained on.
+                  Writes outputs/new/logo/<name>_hold<G>_seed<seed>.csv/.json.
 
 Input: the current message, then as many of the previous messages in the same
 conversation (same two players, same game) as fit, written as "Me: ..." / "Them: ..."
@@ -170,6 +174,7 @@ def main():
     ap.add_argument("--grad_accum", type=int, default=1, help="optimizer step every N batches")
     ap.add_argument("--show_test", action="store_true", help="also score and print test (final step only)")
     ap.add_argument("--check", action="store_true", help="build data and features, print a summary, stop")
+    ap.add_argument("--holdout", type=int, default=None, help="LOGO fold: development game to hold out")
     ap.add_argument("--log_every", type=int, default=0, help="print running train loss every N steps")
     ap.add_argument("--no_save", action="store_true", help="do not write outputs (for trial runs)")
     ap.add_argument("--smoke", action="store_true", help="tiny run to test the pipeline")
@@ -186,7 +191,18 @@ def main():
 
     df = add_context(load_data(groups), args.n_prev)
     cols = [c for g in groups for c in GROUPS[g]]
-    split = {s: df[df.split == s].reset_index(drop=True) for s in ["train", "val", "test"]}
+    if args.holdout is None:
+        split = {s: df[df.split == s].reset_index(drop=True) for s in ["train", "val", "test"]}
+    else:   # LOGO fold over the 10 development games; the real test games are left out entirely
+        dev = df[df.split.isin(["train", "val"])]
+        games = sorted(dev.game_id.unique().tolist())
+        assert args.holdout in games, f"--holdout must be one of the development games {games}"
+        val_game = games[(games.index(args.holdout) + 1) % len(games)]
+        split = {"train": dev[~dev.game_id.isin([args.holdout, val_game])].reset_index(drop=True),
+                 "val": dev[dev.game_id == val_game].reset_index(drop=True),
+                 "test": dev[dev.game_id == args.holdout].reset_index(drop=True)}  # "test" = held-out game
+        print(f"LOGO fold: held-out game {args.holdout}, validation game {val_game}, "
+              f"training games {sorted(split['train'].game_id.unique().tolist())}", flush=True)
     if args.smoke:
         split = {s: d.groupby("is_lie").head(100 if s == "train" else 50).reset_index(drop=True)
                  for s, d in split.items()}
@@ -195,6 +211,7 @@ def main():
     mu, sd = split["train"][cols].mean(), split["train"][cols].std().replace(0, 1)
     if args.check:
         for s, d in split.items():
+            s = "held" if (s == "test" and args.holdout is not None) else s
             print(f"{s:5s} {len(d):6d} messages, {d.is_lie.sum():4d} lies, missing feature values: "
                   f"{int(d[cols].isna().sum().sum())}")
         print("features:", cols)
@@ -269,16 +286,23 @@ def main():
            "best_epoch": best["epoch"], "val_ap": best["ap"], "threshold": cut, "history": history,
            "val": score(split["val"].is_lie, (best["p_val"] >= cut).astype(int)),
            "minutes": (time.time() - t0) / 60}
-    if args.show_test:   # final step only: setups are chosen on validation
+    out, name = OUT, f"{args.name}_seed{args.seed}"
+    if args.holdout is not None:   # the held-out development game is this fold's result
+        res.update({"holdout": args.holdout, "val_game": int(split["val"].game_id.iloc[0]),
+                    "held_ap": average_precision_score(split["test"].is_lie, best["p_test"]),
+                    "held": score(split["test"].is_lie, (best["p_test"] >= cut).astype(int))})
+        out, name = OUT / "logo", f"{args.name}_hold{args.holdout}_seed{args.seed}"
+    elif args.show_test:   # final step only: setups are chosen on validation
         res["test"] = score(split["test"].is_lie, (best["p_test"] >= cut).astype(int))
     if not (args.smoke or args.no_save):
-        OUT.mkdir(parents=True, exist_ok=True)
-        name = f"{args.name}_seed{args.seed}"
-        pd.concat([split[s][KEY + ["split", "is_lie"]].assign(p_lie=best[f"p_{s}"]) for s in ["val", "test"]]
-                  ).to_csv(OUT / f"{name}.csv", index=False)
-        (OUT / f"{name}.json").write_text(json.dumps(res, indent=2))
-    print(json.dumps({k: res[k] for k in ["name", "seed", "best_epoch", "val_ap", "threshold", "val", "test", "minutes"]
-                      if k in res}))
+        out.mkdir(parents=True, exist_ok=True)
+        pred = pd.concat([split[s][KEY + ["split", "is_lie"]].assign(p_lie=best[f"p_{s}"]) for s in ["val", "test"]])
+        if args.holdout is not None:
+            pred["split"] = np.where(pred.game_id == args.holdout, "held", "val")
+        pred.to_csv(out / f"{name}.csv", index=False)
+        (out / f"{name}.json").write_text(json.dumps(res, indent=2))
+    print(json.dumps({k: res[k] for k in ["name", "seed", "holdout", "val_game", "best_epoch", "val_ap", "threshold",
+                                          "val", "held_ap", "held", "test", "minutes"] if k in res}))
 
 
 if __name__ == "__main__":
