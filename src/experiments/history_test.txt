@@ -1,0 +1,7 @@
+lie rate after a lie in sender's last 5 msgs: 17.6%; otherwise 2.7%; shuffled within conversation+sender: 13.4% (max 14.2%)
+message only                       LOGO per-game AUC 0.586 AP 0.078 | test AUC 0.684 AP 0.183 |
++ last-5 history                   LOGO per-game AUC 0.594 AP 0.082 | test AUC 0.698 AP 0.184 | gain +0.009, up 8/10, p=0.275
++ full history                     LOGO per-game AUC 0.601 AP 0.079 | test AUC 0.703 AP 0.187 | gain +0.015, up 8/10, p=0.131
++ previous moves                   LOGO per-game AUC 0.588 AP 0.067 | test AUC 0.694 AP 0.200 | gain +0.003, up 6/10, p=0.770
++ full history + prev moves        LOGO per-game AUC 0.608 AP 0.068 | test AUC 0.710 AP 0.203 | gain +0.022, up 6/10, p=0.193
++ full hist + moves + sentiment    LOGO per-game AUC 0.608 AP 0.068 | test AUC 0.706 AP 0.197 | gain +0.023, up 6/10, p=0.193

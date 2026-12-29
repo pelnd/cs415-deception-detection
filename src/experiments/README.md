@@ -22,8 +22,24 @@ the numbers in the report come from there. `players.csv` holds lies and final re
 | Llama 3.1 8B | `llama_run.py` | `llama.txt` |
 | Mismatched-history control | `control_run.py` (Qwen), `control_llama_run.py` (Llama) | `control_qwen.txt`, `control_llama.txt` |
 | Gemma 4 31B, zero-shot | `gemma_run.py`, `gemma_history_run.py` | `gemma.txt` (start of the run), `analysis_2.txt` |
+| New tone change without sentiment, 20 previous messages for RoBERTa, LSTM | `plan27_28_30.py` | `plan27_28_30.txt` |
+| Precision and recall per test game | `pr_per_game.py` | `per_game.txt` |
+| Sentiment on length-matched lies and truths | `length_matched.py` | `length_matched.txt` |
 | Wrong labels in the data | `label_repeats.py` | `label_repeats.txt` |
 | Humans, top-k, timing features | `analysis_1.py` to `analysis_4.py` | `analysis_1.txt`, `analysis_2.txt` |
+
+## Earlier checks (not in the final report)
+
+| Check | Script | Result |
+|---|---|---|
+| RoBERTa with an auxiliary task and with extra pretraining on the game messages | `colab_roberta_next.py` | no gain (`qwen_and_lora.txt`) |
+| Do the game moves carry a signal? | `moves_signal.py`, `moves_signal2.py`, `moves_lr.py` | `.txt` files of the same name |
+| Words, moves and sentiment with a length control | `exp_word_action.py` | `exp_word_action.txt` |
+| Conversation history without an LLM | `history_test.py` | no significant gain (`history_test.txt`) |
+| What the receiver could know from earlier turns | `revealed_test.py` | no significant gain (`revealed_test.txt`) |
+
+Warning: rows named "next turn", "post-hoc" or "after the turn resolves" use orders that are given AFTER the message.
+They only describe the data and are not lie detectors. The "oracle" row uses true labels of earlier lies, which nobody has in the game.
 
 ## Main numbers (AUC)
 
@@ -42,6 +58,10 @@ the numbers in the report come from there. `players.csv` holds lies and final re
 | GRU, sentiment path | .587 | .572 |
 | GRU, tone-change path | .587 | .589 |
 | Logistic regression, tone change only | .547 | .514 |
+| RoBERTa + context, new tone change | .568 | .663 |
+| RoBERTa with 20 previous messages | .595 | .673 |
+| LSTM, message only | .591 | .699 |
+| LSTM, whole chat | .624 | .689 |
 | RoBERTa + context, without / with tone change (no sentiment) | .563 / .568 | .668 / .658 |
 
 ## Running

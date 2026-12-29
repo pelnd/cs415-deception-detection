@@ -1,0 +1,38 @@
+                                model  logo_auc  logo_binAUC  logo_macroF1  logo_lieF1  test_auc  test_binAUC  test_AP  test_macroF1  test_lieF1
+                            L  length     0.616        0.528        53.089      11.731     0.667        0.517    0.167        56.096      18.182
+                     L+S  + sentiment     0.614        0.530        52.234       9.091     0.654        0.511    0.161        54.087      14.439
+send-time: L+A(full, with history/SC)     0.546        0.490        49.958       5.003     0.649        0.559    0.161        57.665      23.485
+                       send-time: L+A     0.591        0.508        50.704       6.332     0.678        0.552    0.181        58.004      22.535
+                 send-time: L+A+S+SxA     0.586        0.510        50.698       5.109     0.665        0.542    0.171        50.959       7.018
+                       post-hoc:  L+A     0.636        0.580        55.384      15.237     0.707        0.607    0.195        58.104      21.925
+                 post-hoc:  L+A+S+SxA     0.638        0.584        55.408      15.456     0.705        0.611    0.187        58.797      24.569
+            all: L+A(send+post)+S+SxA     0.653        0.607        53.747      12.113     0.712        0.618    0.186        58.019      23.176
+
+Paired comparisons (LOGO: per-held-out-game AUC, Wilcoxon over 10 games; test: paired bootstrap over messages, 2000 resamples)
+                                   comparison  logo_gain games_up  wilcoxon_p  test_gain  ci_low  ci_high  boot_p
+              L+S  + sentiment  vs  L  length      0.002     5/10       0.625     -0.013  -0.025   -0.000   0.978
+                send-time: L+A  vs  L  length      0.001     5/10       0.922      0.011  -0.005    0.026   0.092
+     send-time: L+A+S+SxA  vs  send-time: L+A     -0.000     4/10       1.000     -0.013  -0.022   -0.003   0.994
+                post-hoc:  L+A  vs  L  length      0.019     6/10       0.232      0.040   0.015    0.067   0.000
+     post-hoc:  L+A+S+SxA  vs  post-hoc:  L+A      0.004     5/10       0.557     -0.002  -0.013    0.009   0.631
+all: L+A(send+post)+S+SxA  vs  post-hoc:  L+A      0.029     9/10       0.010      0.005  -0.012    0.022   0.300
+
+Standardised coefficients, post-hoc L+A+S+SxA (fit on 10 dev games):
+next_r_sup            -0.188
+next_s_sup            -0.084
+vader_compound        -0.068
+vader_neu             -0.064
+mention_att           -0.026
+rob_neg               -0.023
+rob_neu               -0.017
+vader_neg              0.003
+next_r_att             0.016
+rob_score              0.034
+rob_pos                0.036
+vpos_x_next_s_att      0.048
+vader_pos              0.065
+robpos_x_next_s_att    0.080
+onset                  0.132
+next_s_att             0.160
+has_next               0.191
+loglen                 0.427

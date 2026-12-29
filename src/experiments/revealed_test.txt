@@ -1,0 +1,8 @@
+susp: lie rate if any earlier 4.9% (n=8297) else 5.3%
+brk: lie rate if any earlier 7.1% (n=2373) else 4.8%
+orc: lie rate if any earlier 7.6% (n=7555) else 3.2%
+length + amount of history   dev AUC 0.606 | test AUC 0.674 AP 0.152 | 
++ suspect (realistic)        dev AUC 0.610 | test AUC 0.672 AP 0.151 | gain +0.005 up 8/10 p=0.375
++ broken (realistic)         dev AUC 0.604 | test AUC 0.694 AP 0.176 | gain -0.001 up 5/10 p=0.846
++ suspect + broken           dev AUC 0.608 | test AUC 0.687 AP 0.171 | gain +0.003 up 7/10 p=0.625
++ oracle, own lies           dev AUC 0.712 | test AUC 0.730 AP 0.203 | gain +0.106 up 9/10 p=0.004

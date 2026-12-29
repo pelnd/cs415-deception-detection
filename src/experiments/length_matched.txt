@@ -1,0 +1,16 @@
+10 development games
+  vader_compound         all messages 0.546   length-matched 0.510
+  rob_score              all messages 0.505   length-matched 0.514
+  rob_neu                all messages 0.464   length-matched 0.468
+  T_vader_compound_dlg   all messages 0.500   length-matched 0.482
+  T_rob_score_dlg        all messages 0.473   length-matched 0.478
+  T_rob_neu_dlg          all messages 0.492   length-matched 0.495
+  word count             all messages 0.618   length-matched 0.500
+2 test games
+  vader_compound         all messages 0.518   length-matched 0.490
+  rob_score              all messages 0.455   length-matched 0.500
+  rob_neu                all messages 0.485   length-matched 0.492
+  T_vader_compound_dlg   all messages 0.506   length-matched 0.490
+  T_rob_score_dlg        all messages 0.471   length-matched 0.499
+  T_rob_neu_dlg          all messages 0.491   length-matched 0.485
+  word count             all messages 0.667   length-matched 0.500
