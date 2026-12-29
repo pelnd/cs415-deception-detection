@@ -107,6 +107,8 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 24. New tone-change features
 - [x] 25. Logistic regression with the new features
 - [ ] 26. Per-game and precision / recall results on test
+  - new RoBERTa setups: notebook 28 (run on the GPU computer, where `outputs/new/` is)
+  - progress-report models (c)–(e): **Doğukan**, since it needs the saved predictions in his `outputs/`
 - [ ] 27. RoBERTa experiments
   - with length and the new tone change, no sentiment *(done on validation)*
   - with a longer context *(done on validation)*
