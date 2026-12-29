@@ -108,10 +108,38 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 25. Logistic regression with the new features
 - [ ] 26. Per-game and precision / recall results on test
 - [ ] 27. RoBERTa experiments
-  - with length and the new tone change, no sentiment
-  - with a longer context
+  - with length and the new tone change, no sentiment *(done on validation)*
+  - with a longer context *(done on validation)*
   - with leave-one-game-out
 - [ ] 28. Try an LSTM model
+
+## How the models are doing
+
+**Progress report models** (test games, from the report):
+
+| Model | Test macro F1 / lie F1 |
+|---|---|
+| Peskov: Context LSTM + power (best) | 57.2 / 27.0 |
+| Human receivers | 58.1 / 22.5 |
+| Bag of words + power (ours) | 54.7 / 19.8 |
+| Logistic regression, length only | 55.8 / 17.4 |
+| RoBERTa (c) power, 5-seed ensemble | 55.7 / 21.6 |
+| RoBERTa (e) + sentiment + old tone, 5-seed ensemble | 57.1 / 20.6 |
+
+**New RoBERTa setups** (step 27, notebook 26), validation only, test not scored yet. Chance AP ≈ 4.
+
+| Setup | Val AP, mean over 5 seeds | Val AP, ensemble |
+|---|---|---|
+| L (power + length) | 7.9 | 7.7 |
+| LT (+ new tone change) | 9.1 | 10.1 |
+| LST (+ sentiment + new tone change) | 8.6 | 10.0 |
+| L_long (longer context) | 10.1 | 13.4 |
+| LT_long (longer context + new tone change) | 10.2 | 13.0 |
+
+- **Longer context** is the clearest gain so far.
+- **New tone change** helps with the short context, not with the long one.
+- **Sentiment** adds nothing.
+- L matches the old model (c) on validation (7.9 vs 8.0), so old and new are comparable.
 
 ## Where things are
 
