@@ -1,0 +1,143 @@
+dosyalar tamam
+GPU 0: Tesla T4 (UUID: GPU-cd906fc1-aeef-a7a2-c49d-f0934a9024f5)
+GPU 1: Tesla T4 (UUID: GPU-0c1ad085-8112-276f-5085-fb11a200f531)
+
+[0 dk] GPU0: basliyor
+[0 dk] GPU1: basliyor
+[10 dk] GPU0:   tone_seed0 epoch 1: val AP 0.0466  (40s)
+[10 dk] GPU1:   tone_seed1 epoch 2: val AP 0.0654  (74s)
+[20 dk] GPU0:   base_seed2 epoch 3: val AP 0.0588  (121s)
+[20 dk] GPU1:   base_seed3 epoch 6: val AP 0.0848  (224s)
+[30 dk] GPU0:   tone_seed2 epoch 5: val AP 0.0618  (203s)
+[30 dk] GPU1:   social_seed3 epoch 3: val AP 0.0603  (112s)
+[40 dk] GPU0:   sent_seed4 epoch 1: val AP 0.0461  (40s)
+[40 dk] GPU1:   logo_tone_g3 epoch 1: val AP 0.1037  (32s)
+[50 dk] GPU0:   social_seed4 epoch 3: val AP 0.0605  (121s)
+[50 dk] GPU1:   logo_tone_g7 epoch 1: val AP 0.0348  (34s)
+[60 dk] GPU0:   nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
+[60 dk] GPU1:   logo_tone_g9 epoch 5: val AP 0.0881  (170s)
+[70 dk] GPU0:   logo_base_g6 epoch 4: val AP 0.0605  (146s)
+[70 dk] GPU1:   logo_social_g1 epoch 5: val AP 0.0428  (141s)
+[80 dk] GPU0:   logo_base_g9 epoch 1: val AP 0.0452  (36s)
+[80 dk] GPU1:   logo_social_g5 epoch 4: val AP 0.1940  (130s)
+[90 dk] GPU0:   logo_base_g11 epoch 6: val AP 0.0830  (191s)
+[90 dk] GPU1:   logo_social_g8 epoch 3: val AP 0.0654  (109s)
+[100 dk] GPU0:   tone     10     0.568      52.963    11.418   0.767         53.688       12.883     0.662 0.471 0.530 0.561 0.638 0.632 0.519 0.604 0.615 0.599 0.509
+[100 dk] GPU1:   logo_social_g11 epoch 1: val AP 0.0940  (29s)
+bitti, 103 dakika
+device: cuda | torch 2.11.0+cu130
+inputs: mean 150 tokens, 13.6% at the limit
+skip base_seed0 (already done)
+
+Mean ± std over seeds:
+       val_ap        test_macro_f1        test_lie_f1        test_auc        test_bin_auc        test_ap       
+         mean    std          mean    std        mean    std     mean    std         mean    std    mean    std
+config                                                                                                         
+base    0.088  0.013        53.220  2.832      13.284  6.203    0.639  0.039        0.610  0.033   0.144  0.023
+sent    0.079  0.014        54.151  1.238      16.362  4.063    0.642  0.021        0.607  0.028   0.143  0.010
+social  0.080  0.009        55.122  3.307      17.683  7.913    0.652  0.019        0.607  0.023   0.163  0.017
+tone    0.080  0.016        54.259  0.504      15.567  1.944    0.640  0.017        0.604  0.035   0.144  0.006
+
+Seed ensembles (test, cutoff chosen on validation):
+config  n_seeds  macro_f1  lie_f1   auc    ap  bin_auc  flagged
+  base        5    55.622  17.526 0.668 0.159    0.638      148
+  sent        5    52.972  11.966 0.662 0.151    0.628      111
+social        5    58.206  24.219 0.673 0.189    0.626      272
+  tone        5    53.206  11.875 0.662 0.159    0.624       80
+
+Leave-one-game-out (AUC per held-out game):
+config  games  logo_auc  logo_macro  logo_lie  cutoff  test_macro_f1  test_lie_f1  test_auc    g1    g2    g3    g5    g6    g7    g8    g9   g10   g11
+  base     10     0.563      51.292     7.863   0.841         47.711        0.000     0.668 0.463 0.579 0.501 0.605 0.572 0.515 0.567 0.643 0.577 0.605
+social     10     0.582      51.845     8.102   0.818         54.313       13.725     0.673 0.478 0.500 0.524 0.600 0.678 0.589 0.630 0.668 0.659 0.497
+  tone     10     0.568      52.963    11.418   0.767         53.688       12.883     0.662 0.471 0.530 0.561 0.638 0.632 0.519 0.604 0.615 0.599 0.509
+
+===== GPU0: son satirlar =====
+  logo_base_g11 epoch 2: val AP 0.0666  (64s)
+  logo_base_g11 epoch 3: val AP 0.0822  (96s)
+  logo_base_g11 epoch 4: val AP 0.0739  (128s)
+  logo_base_g11 epoch 5: val AP 0.0823  (159s)
+  logo_base_g11 epoch 6: val AP 0.0830  (191s)
+  -> {'config': 'base', 'seed': 0, 'best_epoch': 6, 'val_ap': np.float64(0.083), 'cutoff': 0.95, 'test_macro_f1': 50.817, 'test_lie_f1': 5.455, 'test_auc': np.float64(0.605), 'test_ap': np.float64(0.059), 'test_bin_auc': np.float64(0.527), 'test_flagged': 54, 'test05_macro_f1': 41.055, 'test05_lie_f
+Mean ± std over seeds:
+       val_ap        test_macro_f1        test_lie_f1        test_auc        test_bin_auc        test_ap       
+         mean    std          mean    std        mean    std     mean    std         mean    std    mean    std
+config                                                                                                         
+base    0.088  0.013        53.220  2.832      13.284  6.203    0.639  0.039        0.610  0.033   0.144  0.023
+sent    0.079  0.014        54.151  1.238      16.362  4.063    0.642  0.021        0.607  0.028   0.143  0.010
+social  0.080  0.009        55.122  3.307      17.683  7.913    0.652  0.019        0.607  0.023   0.163  0.017
+tone    0.080  0.016        54.259  0.504      15.567  1.944    0.640  0.017        0.604  0.035   0.144  0.006
+Seed ensembles (test, cutoff chosen on validation):
+config  n_seeds  macro_f1  lie_f1   auc    ap  bin_auc  flagged
+  base        5    55.622  17.526 0.668 0.159    0.638      148
+  sent        5    52.972  11.966 0.662 0.151    0.628      111
+social        5    58.206  24.219 0.673 0.189    0.626      272
+  tone        5    53.206  11.875 0.662 0.159    0.624       80
+Leave-one-game-out (AUC per held-out game):
+config  games  logo_auc  logo_macro  logo_lie  cutoff  test_macro_f1  test_lie_f1  test_auc    g1    g2    g3    g5    g6    g7    g8    g9   g10   g11
+  base     10     0.563      51.292     7.863   0.841         47.711        0.000     0.668 0.463 0.579 0.501 0.605 0.572 0.515 0.567 0.643 0.577 0.605
+social      6     0.562      51.790     8.009   0.810         56.471       18.182     0.673 0.478 0.500 0.524 0.600 0.678 0.589   NaN   NaN   NaN   NaN
+  tone     10     0.568      52.963    11.418   0.767         53.688       12.883     0.662 0.471 0.530 0.561 0.638 0.632 0.519 0.604 0.615 0.599 0.509
+
+===== GPU1: son satirlar =====
+  logo_social_g11 epoch 2: val AP 0.0733  (58s)
+  logo_social_g11 epoch 3: val AP 0.0733  (88s)
+  logo_social_g11 epoch 4: val AP 0.0727  (117s)
+  logo_social_g11 epoch 5: val AP 0.0745  (146s)
+  logo_social_g11 epoch 6: val AP 0.0750  (175s)
+  -> {'config': 'social', 'seed': 0, 'best_epoch': 1, 'val_ap': np.float64(0.094), 'cutoff': 0.586, 'test_macro_f1': 51.07, 'test_lie_f1': 4.938, 'test_auc': np.float64(0.497), 'test_ap': np.float64(0.049), 'test_bin_auc': np.float64(0.486), 'test_flagged': 25, 'test05_macro_f1': 45.271, 'test05_lie
+Mean ± std over seeds:
+       val_ap        test_macro_f1        test_lie_f1        test_auc        test_bin_auc        test_ap       
+         mean    std          mean    std        mean    std     mean    std         mean    std    mean    std
+config                                                                                                         
+base    0.088  0.013        53.220  2.832      13.284  6.203    0.639  0.039        0.610  0.033   0.144  0.023
+sent    0.079  0.014        54.151  1.238      16.362  4.063    0.642  0.021        0.607  0.028   0.143  0.010
+social  0.080  0.009        55.122  3.307      17.683  7.913    0.652  0.019        0.607  0.023   0.163  0.017
+tone    0.080  0.016        54.259  0.504      15.567  1.944    0.640  0.017        0.604  0.035   0.144  0.006
+Seed ensembles (test, cutoff chosen on validation):
+config  n_seeds  macro_f1  lie_f1   auc    ap  bin_auc  flagged
+  base        5    55.622  17.526 0.668 0.159    0.638      148
+  sent        5    52.972  11.966 0.662 0.151    0.628      111
+social        5    58.206  24.219 0.673 0.189    0.626      272
+  tone        5    53.206  11.875 0.662 0.159    0.624       80
+Leave-one-game-out (AUC per held-out game):
+config  games  logo_auc  logo_macro  logo_lie  cutoff  test_macro_f1  test_lie_f1  test_auc    g1    g2    g3    g5    g6    g7    g8    g9   g10   g11
+  base     10     0.563      51.292     7.863   0.841         47.711        0.000     0.668 0.463 0.579 0.501 0.605 0.572 0.515 0.567 0.643 0.577 0.605
+social     10     0.582      51.845     8.102   0.818         54.313       13.725     0.673 0.478 0.500 0.524 0.600 0.678 0.589 0.630 0.668 0.659 0.497
+  tone     10     0.568      52.963    11.418   0.767         53.688       12.883     0.662 0.471 0.530 0.561 0.638 0.632 0.519 0.604 0.615 0.599 0.509
+
+summary_ensembles.csv
+config  n_seeds  macro_f1  lie_f1   auc    ap  bin_auc  flagged
+  base        5    55.622  17.526 0.668 0.159    0.638      148
+  sent        5    52.972  11.966 0.662 0.151    0.628      111
+social        5    58.206  24.219 0.673 0.189    0.626      272
+  tone        5    53.206  11.875 0.662 0.159    0.624       80
+
+summary_logo.csv
+config  games  logo_auc  logo_macro  logo_lie  cutoff  test_macro_f1  test_lie_f1  test_auc    g1    g2    g3    g5    g6    g7    g8    g9   g10   g11
+  base     10     0.563      51.292     7.863   0.841         47.711        0.000     0.668 0.463 0.579 0.501 0.605 0.572 0.515 0.567 0.643 0.577 0.605
+social     10     0.582      51.845     8.102   0.818         54.313       13.725     0.673 0.478 0.500 0.524 0.600 0.678 0.589 0.630 0.668 0.659 0.497
+  tone     10     0.568      52.963    11.418   0.767         53.688       12.883     0.662 0.471 0.530 0.561 0.638 0.632 0.519 0.604 0.615 0.599 0.509
+
+summary_runs.csv
+config  seed  best_epoch  val_ap  cutoff  test_macro_f1  test_lie_f1  test_auc  test_ap  test_bin_auc  test_flagged  test05_macro_f1  test05_lie_f1
+  base     0           5   0.088   0.825         56.579       19.858     0.659    0.159         0.640           183           51.040         21.942
+  base     1           2   0.107   0.479         52.519       11.413     0.645    0.161         0.595           128           52.364         10.619
+  base     2           1   0.080   0.745         48.892        3.750     0.571    0.105         0.560            80           12.814         16.281
+  base     3           4   0.091   0.821         53.757       14.177     0.671    0.148         0.636           155           41.663         21.082
+  base     4           3   0.073   0.843         54.356       17.221     0.652    0.146         0.618           271           45.412         20.836
+  sent     0           2   0.070   0.695         55.958       22.393     0.666    0.158         0.636           412           40.412         19.911
+  sent     1           1   0.098   0.557         53.644       14.035     0.610    0.141         0.560           159           49.096         18.676
+  sent     2           2   0.085   0.869         53.840       15.645     0.647    0.133         0.618           233            8.519         16.162
+  sent     3           2   0.080   0.716         52.652       11.765     0.636    0.145         0.604           134           52.109         22.004
+  sent     4           4   0.060   0.550         54.661       17.973     0.652    0.139         0.616           283           54.964         19.967
+social     0           5   0.073   0.839         55.070       18.959     0.659    0.166         0.624           298           49.344         21.105
+social     1           3   0.080   0.665         57.871       24.610     0.674    0.179         0.626           337           50.108         22.441
+social     2           6   0.094   0.941         57.687       23.417     0.661    0.176         0.618           281           46.784         20.729
+social     3           2   0.079   0.635         55.300       16.667     0.642    0.158         0.598           132           51.842         21.499
+social     4           6   0.072   0.964         49.682        4.762     0.625    0.136         0.571            54           48.542         20.513
+  tone     0           4   0.082   0.703         55.045       18.569     0.648    0.148         0.615           277           53.609         21.993
+  tone     1           2   0.065   0.525         54.295       15.777     0.612    0.142         0.542           191           53.529         15.416
+  tone     2           2   0.076   0.825         54.324       15.814     0.634    0.136         0.610           190           27.342         18.197
+  tone     3           3   0.069   0.825         53.829       13.941     0.648    0.143         0.627           133           39.696         20.248
+  tone     4           3   0.107   0.856         53.801       13.736     0.656    0.152         0.624           124           44.666         20.945
+

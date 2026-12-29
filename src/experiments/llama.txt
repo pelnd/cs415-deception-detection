@@ -1,0 +1,137 @@
+code 8326f48e86007f9d
+GPU 0: Tesla T4 (UUID: GPU-c65713b9-5fa5-1acd-45a7-b63127b2cd74)
+GPU 1: Tesla T4 (UUID: GPU-b4019c91-82cb-a8bf-6f48-7b73e623a6aa)
+
+SHORT CHECK 0 
+ 756949), 'logo_binauc': np.float64(0.5248826083167242), 'logo_ap': np.float64(0.15933425316243394), 'test_auc': np.float64(0.5726043503821282), 'test_binauc': np.float64(0.5757110092077617), 'test_ap': np.float64(0.04271467285015708), 'test_macro': 50.72754204060295, 'test_lie': 5.797101449275362}
+{'variant': 'everything', 'chosen': 'layer 16, alpha 1e-04', 'logo_auc': np.float64(0.5705095630649621), 'logo_binauc': np.float64(0.5247945318400726), 'logo_ap': np.float64(0.15937161505078243), 'test_auc': np.float64(0.5626592200666275), 'test_binauc': np.float64(0.5630469771190451), 'test_ap': np.float64(0.04152151329344242), 'test_macro': 48.07692307692308, 'test_lie': 0.0}
+  inbox: conversation 0/25
+{'variant': 'inbox', 'chosen': 'layer 21, alpha 1e-04', 'logo_auc': np.float64(0.5714316068126929), 'logo_binauc': np.float64(0.5402147872425608), 'logo_ap': np.float64(0.14535260181354362), 'test_auc': np.float64(0.553938859494415), 'test_binauc': np.float64(0.5951995990383019), 'test_ap': np.float64(0.05623959903702244), 'test_macro': 50.28571428571428, 'test_lie': 5.333333333333334}
+  zeroshot 500
+  zeroshot 1000
+  zeroshot 1500
+{'variant': 'zero-shot LLM', 'chosen': '', 'test_auc': np.float64(0.45701058201058203), 'test_binauc': np.float64(0.4032349973091569), 'test_ap': np.float64(0.03473791943783632), 'test_macro': 48.34672999634637, 'test_lie': 5.797101449275362}
+
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.519        0.592    0.174     0.691        0.490    0.061      51.429     9.434
+                  msg layer 21, alpha 1e-03     0.496        0.510    0.102     0.341        0.324    0.025      42.933     1.826
+           full_moves layer 16, alpha 1e-04     0.575        0.525    0.159     0.573        0.576    0.043      50.728     5.797
+           everything layer 16, alpha 1e-04     0.571        0.525    0.159     0.563        0.563    0.042      48.077     0.000
+                inbox layer 21, alpha 1e-04     0.571        0.540    0.145     0.554        0.595    0.056      50.286     5.333
+        zero-shot LLM                             NaN          NaN      NaN     0.457        0.403    0.035      48.347     5.797
+
+AUC difference on test, 95% CI from resampling conversations | development games improved
+inbox       - full_moves  -0.001 [-0.186, +0.255] | 2/4
+everything  - full_moves  -0.005 [-0.022, +0.026] | 1/4
+   91%|█████████ | 265/291 [00:30<00:01, 14.38it/s]
+Loading weights:  94%|█████████▍| 274/291 [00:31<00:00, 18.04it/s]
+Loading weights:  95%|█████████▌| 277/291 [00:31<00:00, 18.78it/s]
+Loading weights:  97%|█████████▋| 283/291 [00:31<00:00, 17.85it/s]
+Loading weights: 100%|██████████| 291/291 [00:31<00:00,  9.18it/s]
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 22.62it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.67it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10.43it/s]
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 68.62it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 18.38it/s]
+
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]
+Fetching 21 files:  29%|██▊       | 6/21 [00:00<00:00, 58.39it/s]
+Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 79.04it/s]
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 82.62it/s]
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaModel.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaModel.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+
+[0 min] 
+[15 min]   msg: 16039/17289
+[30 min]   last5: 6005/17289
+[45 min]   last5: 12016/17289
+[60 min]   last5: 16008/17289
+[75 min]   full: conversation 160/246
+[90 min]   full_moves: conversation 200/246
+[105 min]   inbox: conversation 0/84
+[120 min]   inbox: conversation 40/84
+[135 min] {'variant': 'inbox', 'chosen': 'layer 11, alpha 1e-02', 'logo_auc': np.float64(0.6417389120713055), 'logo_binauc': np.float64(0.5997480678079811), 'logo_ap': np.float64(0.08122218352922939), 'test_auc': np.float64(0.6999450219912035), 'test_binauc': np.float64(0.6441158152360719), 'test_ap': np.floa
+[150 min]   zeroshot 500
+[165 min]   zeroshot 1000
+[180 min]   zeroshot 1500
+[195 min]   zeroshot 2000
+[210 min]   zeroshot 2500
+[225 min]   zeroshot 3000
+[240 min]   zeroshot 4000
+exit 0
+  last5: 2027/17289
+  last5: 4008/17289
+  last5: 6005/17289
+  last5: 8009/17289
+  last5: 10015/17289
+  last5: 12016/17289
+  last5: 14010/17289
+  last5: 16008/17289
+{'variant': 'last5', 'chosen': 'layer 11, alpha 1e-02', 'logo_auc': np.float64(0.6384404976918724), 'logo_binauc': np.float64(0.594545675776358), 'logo_ap': np.float64(0.07616906256915618), 'test_auc': np.float64(0.6977492336398774), 'test_binauc': np.float64(0.632355637504273), 'test_ap': np.float6
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaModel.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  full: conversation 0/246
+  full: conversation 40/246
+  full: conversation 80/246
+  full: conversation 120/246
+  full: conversation 160/246
+  full: conversation 200/246
+  full: conversation 240/246
+{'variant': 'full', 'chosen': 'layer 16, alpha 1e-02', 'logo_auc': np.float64(0.662347995279444), 'logo_binauc': np.float64(0.6056951496493781), 'logo_ap': np.float64(0.09160849724401929), 'test_auc': np.float64(0.7055527788884447), 'test_binauc': np.float64(0.6543276303467938), 'test_ap': np.float6
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaModel.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  full_moves: conversation 0/246
+  full_moves: conversation 40/246
+  full_moves: conversation 80/246
+  full_moves: conversation 120/246
+  full_moves: conversation 160/246
+  full_moves: conversation 200/246
+  full_moves: conversation 240/246
+{'variant': 'full_moves', 'chosen': 'layer 16, alpha 1e-02', 'logo_auc': np.float64(0.6682164982779075), 'logo_binauc': np.float64(0.6079040488735155), 'logo_ap': np.float64(0.09206602159915891), 'test_auc': np.float64(0.707267093162735), 'test_binauc': np.float64(0.655787831565612), 'test_ap': np.f
+{'variant': 'everything', 'chosen': 'layer 16, alpha 1e-02', 'logo_auc': np.float64(0.6711845706086219), 'logo_binauc': np.float64(0.6146592462812495), 'logo_ap': np.float64(0.09091944322236807), 'test_auc': np.float64(0.7011828601892577), 'test_binauc': np.float64(0.6488414418463913), 'test_ap': np
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `LlamaModel.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  inbox: conversation 0/84
+  inbox: conversation 40/84
+  inbox: conversation 80/84
+{'variant': 'inbox', 'chosen': 'layer 11, alpha 1e-02', 'logo_auc': np.float64(0.6417389120713055), 'logo_binauc': np.float64(0.5997480678079811), 'logo_ap': np.float64(0.08122218352922939), 'test_auc': np.float64(0.6999450219912035), 'test_binauc': np.float64(0.6441158152360719), 'test_ap': np.floa
+  zeroshot 500
+  zeroshot 1000
+  zeroshot 1500
+  zeroshot 2000
+  zeroshot 2500
+  zeroshot 3000
+  zeroshot 3500
+  zeroshot 4000
+{'variant': 'zero-shot LLM', 'chosen': '', 'test_auc': np.float64(0.5483181727309077), 'test_binauc': np.float64(0.5688628691875411), 'test_ap': np.float64(0.10660384486710912), 'test_macro': 51.152710759079, 'test_lie': 13.58609794628752}
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.563        0.517    0.062     0.658        0.542    0.173      56.085    21.014
+                  msg layer 11, alpha 1e-02     0.593        0.533    0.066     0.697        0.628    0.208      56.558    18.837
+                last5 layer 11, alpha 1e-02     0.638        0.595    0.076     0.698        0.632    0.206      58.719    24.742
+                 full layer 16, alpha 1e-02     0.662        0.606    0.092     0.706        0.654    0.194      56.565    20.309
+           full_moves layer 16, alpha 1e-02     0.668        0.608    0.092     0.707        0.656    0.192      57.418    22.449
+           everything layer 16, alpha 1e-02     0.671        0.615    0.091     0.701        0.649    0.193      55.712    18.049
+                inbox layer 11, alpha 1e-02     0.642        0.600    0.081     0.700        0.644    0.189      55.058    16.625
+        zero-shot LLM                             NaN          NaN      NaN     0.548        0.569    0.107      51.153    13.586
+AUC difference on test, 95% CI from resampling conversations | development games improved
+last5       - msg         -0.000 [-0.017, +0.019] | 10/10
+full        - last5       +0.007 [-0.020, +0.038] | 8/10
+full_moves  - full        +0.001 [-0.004, +0.006] | 6/10
+inbox       - full_moves  -0.008 [-0.029, +0.014] | 1/10
+everything  - full_moves  -0.006 [-0.014, +0.002] | 6/10
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.563        0.517    0.062     0.658        0.542    0.173      56.085    21.014
+                  msg layer 11, alpha 1e-02     0.593        0.533    0.066     0.697        0.628    0.208      56.558    18.837
+                last5 layer 11, alpha 1e-02     0.638        0.595    0.076     0.698        0.632    0.206      58.719    24.742
+                 full layer 16, alpha 1e-02     0.662        0.606    0.092     0.706        0.654    0.194      56.565    20.309
+           full_moves layer 16, alpha 1e-02     0.668        0.608    0.092     0.707        0.656    0.192      57.418    22.449
+           everything layer 16, alpha 1e-02     0.671        0.615    0.091     0.701        0.649    0.193      55.712    18.049
+                inbox layer 11, alpha 1e-02     0.642        0.600    0.081     0.700        0.644    0.189      55.058    16.625
+        zero-shot LLM                   NaN       NaN          NaN      NaN     0.548        0.569    0.107      51.153    13.586
+DONE 243 min

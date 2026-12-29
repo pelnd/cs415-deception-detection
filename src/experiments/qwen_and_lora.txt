@@ -1,0 +1,253 @@
+dosyalar tamam
+GPU 0: Tesla T4 (UUID: GPU-6a665912-a69b-e64f-c183-9dca39e55c71)
+GPU 1: Tesla T4 (UUID: GPU-bedd60d2-4d9f-7350-caea-372b67072e44)
+
+[0 dk] GPU0: basliyor
+[0 dk] GPU1: basliyor
+[10 dk] GPU0:   msg: 16035/17289
+[10 dk] GPU1:   msg seed 0 epoch 1 batch 700/821 (502s)
+[20 dk] GPU0:   last5: 4046/17289
+[20 dk] GPU1:   msg seed 0 epoch 2 batch 750/821 (1118s)
+[30 dk] GPU0:   last5: 10031/17289
+[30 dk] GPU1:   msg seed 0 epoch 3 batch 750/821 (1699s)
+[40 dk] GPU0:   last5: 12026/17289
+[40 dk] GPU1:   full_moves seed 0 epoch 1 batch 100/354 (444s)
+[50 dk] GPU0:   last5: 16011/17289
+[50 dk] GPU1:   full_moves seed 0 epoch 1 batch 250/354 (1063s)
+[60 dk] GPU0:   full: conversation 120/246
+[60 dk] GPU1:   full_moves seed 0 epoch 2 batch 50/354 (1687s)
+[70 dk] GPU0:   full_moves: conversation 120/246
+[70 dk] GPU1:   full_moves seed 0 epoch 2 batch 200/354 (2289s)
+[80 dk] GPU0:   inbox: conversation 0/84
+[80 dk] GPU1:   full_moves seed 0 epoch 2 batch 300/354 (2704s)
+[90 dk] GPU0:   inbox: conversation 0/84
+[90 dk] GPU1:   full_moves seed 0 epoch 3 batch 100/354 (3382s)
+[100 dk] GPU0:   inbox: conversation 40/84
+[100 dk] GPU1:   full_moves seed 0 epoch 3 batch 250/354 (4001s)
+[110 dk] GPU0:   inbox: conversation 80/84
+[110 dk] GPU1:   inbox seed 0 epoch 1 batch 0/661 (6s)
+[120 dk] GPU0: {'variant': 'inbox', 'chosen': 'layer 23, alpha 1e-02', 'logo_auc': np.float64(0.618623905382327), 'logo_binauc': np.float64(0.5783067021245238), 'logo_ap': np.
+[120 dk] GPU1:   inbox seed 0 epoch 1 batch 100/661 (618s)
+[130 dk] GPU0:   zeroshot 500
+[130 dk] GPU1:   inbox seed 0 epoch 1 batch 200/661 (1229s)
+[140 dk] GPU0:   zeroshot 1000
+[140 dk] GPU1:   inbox seed 0 epoch 1 batch 300/661 (1837s)
+[150 dk] GPU0:   zeroshot 1500
+[150 dk] GPU1:   inbox seed 0 epoch 1 batch 400/661 (2425s)
+[160 dk] GPU0:   zeroshot 1500
+[160 dk] GPU1:   inbox seed 0 epoch 1 batch 500/661 (3041s)
+[170 dk] GPU0:   zeroshot 2000
+[170 dk] GPU1:   inbox seed 0 epoch 1 batch 600/661 (3646s)
+[180 dk] GPU0:   zeroshot 2500
+[180 dk] GPU1:   inbox seed 0 epoch 2 batch 50/661 (4330s)
+[190 dk] GPU0:   zeroshot 2500
+[190 dk] GPU1:   inbox seed 0 epoch 2 batch 150/661 (4945s)
+[200 dk] GPU0:   zeroshot 3000
+[200 dk] GPU1:   inbox seed 0 epoch 2 batch 200/661 (5243s)
+[210 dk] GPU0:   zeroshot 3500
+[210 dk] GPU1:   inbox seed 0 epoch 2 batch 300/661 (5864s)
+[220 dk] GPU0:   zeroshot 4000
+[220 dk] GPU1:   inbox seed 0 epoch 2 batch 400/661 (6472s)
+[230 dk] GPU0:   nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
+[230 dk] GPU1:   inbox seed 0 epoch 2 batch 500/661 (7071s)
+[240 dk] GPU0:   base_seed4 epoch 1: val AP 0.0594  (42s)
+[240 dk] GPU1:   inbox seed 0 epoch 2 batch 600/661 (7682s)
+[250 dk] GPU0:   aux_seed1 epoch 3: val AP 0.0716  (127s)
+[250 dk] GPU1:   inbox seed 0 epoch 3 batch 50/661 (8351s)
+[260 dk] GPU0:   aux_seed3 epoch 4: val AP 0.0930  (169s)
+[260 dk] GPU1:   inbox seed 0 epoch 3 batch 150/661 (8967s)
+[270 dk] GPU0:   all_seed0 epoch 5: val AP 0.0652  (212s)
+[270 dk] GPU1:   inbox seed 0 epoch 3 batch 250/661 (9557s)
+[280 dk] GPU0:   nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
+[280 dk] GPU1:   inbox seed 0 epoch 3 batch 350/661 (10170s)
+[290 dk] GPU0:   nn.utils.clip_grad_norm_(mlm.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
+[290 dk] GPU1:   inbox seed 0 epoch 3 batch 450/661 (10781s)
+[300 dk] GPU0:   TAPT epoch 5/20: MLM loss 1.832
+[300 dk] GPU1:   inbox seed 0 epoch 3 batch 550/661 (11388s)
+[310 dk] GPU0:   TAPT epoch 9/20: MLM loss 1.584
+[310 dk] GPU1:   inbox seed 0 epoch 3: loss 0.5681
+[320 dk] GPU0:   TAPT epoch 14/20: MLM loss 1.325
+[320 dk] GPU1:   msg seed 1 epoch 1 batch 450/821 (312s)
+[330 dk] GPU0:   TAPT epoch 18/20: MLM loss 1.178
+[330 dk] GPU1:   msg seed 1 epoch 2 batch 450/821 (906s)
+[340 dk] GPU0:   tapt_seed1 epoch 3: val AP 0.1049  (128s)
+[340 dk] GPU1:   msg seed 1 epoch 3 batch 450/821 (1486s)
+[350 dk] GPU0:   tapt_seed3 epoch 4: val AP 0.0710  (169s)
+[350 dk] GPU1:   full_moves seed 1 epoch 1 batch 50/354 (247s)
+[360 dk] GPU0:   tapt_aux_seed0 epoch 5: val AP 0.0653  (212s)
+[360 dk] GPU1:   full_moves seed 1 epoch 1 batch 200/354 (836s)
+[370 dk] GPU0:   nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); sch.step()
+[370 dk] GPU1:   full_moves seed 1 epoch 2 batch 0/354 (1476s)
+[380 dk] GPU0:   msg seed 2 epoch 1 batch 50/821 (43s)
+[380 dk] GPU1:   full_moves seed 1 epoch 2 batch 150/354 (2074s)
+[390 dk] GPU0:   msg seed 2 epoch 2 batch 0/821 (659s)
+[390 dk] GPU1:   full_moves seed 1 epoch 2 batch 300/354 (2702s)
+[400 dk] GPU0:   msg seed 2 epoch 2 batch 750/821 (1264s)
+[400 dk] GPU1:   full_moves seed 1 epoch 3 batch 50/354 (3168s)
+[410 dk] GPU0:   msg seed 2 epoch 3 batch 650/821 (1836s)
+[410 dk] GPU1:   full_moves seed 1 epoch 3 batch 200/354 (3831s)
+[420 dk] GPU0:   full_moves seed 2 epoch 1 batch 50/354 (235s)
+[420 dk] GPU1:   full_moves seed 1 epoch 3: loss 0.5858
+[430 dk] GPU0:   full_moves seed 2 epoch 1 batch 200/354 (874s)
+[430 dk] GPU1:   inbox seed 1 epoch 1 batch 50/661 (305s)
+[440 dk] GPU0:   full_moves seed 2 epoch 1 batch 300/354 (1348s)
+[440 dk] GPU1:   inbox seed 1 epoch 1 batch 150/661 (904s)
+[450 dk] GPU0:   full_moves seed 2 epoch 2 batch 100/354 (2161s)
+[450 dk] GPU1:   inbox seed 1 epoch 1 batch 250/661 (1508s)
+[460 dk] GPU0:   full_moves seed 2 epoch 2 batch 200/354 (2655s)
+[460 dk] GPU1:   inbox seed 1 epoch 1 batch 350/661 (2119s)
+[470 dk] GPU0:   full_moves seed 2 epoch 3 batch 0/354 (3344s)
+[470 dk] GPU1:   inbox seed 1 epoch 1 batch 450/661 (2733s)
+[480 dk] GPU0:   full_moves seed 2 epoch 3 batch 100/354 (3834s)
+[480 dk] GPU1:   inbox seed 1 epoch 1 batch 550/661 (3334s)
+[490 dk] GPU0:   full_moves seed 2 epoch 3 batch 250/354 (4536s)
+[490 dk] GPU1:   inbox seed 1 epoch 2 batch 0/661 (4023s)
+[500 dk] GPU0:   inbox seed 2 epoch 1 batch 0/661 (7s)
+[500 dk] GPU1:   inbox seed 1 epoch 2 batch 100/661 (4629s)
+[510 dk] GPU0:   inbox seed 2 epoch 1 batch 50/661 (344s)
+[510 dk] GPU1:   inbox seed 1 epoch 2 batch 200/661 (5238s)
+[520 dk] GPU0:   inbox seed 2 epoch 1 batch 150/661 (1023s)
+[520 dk] GPU1:   inbox seed 1 epoch 2 batch 300/661 (5845s)
+[530 dk] GPU0:   inbox seed 2 epoch 1 batch 250/661 (1720s)
+[530 dk] GPU1:   inbox seed 1 epoch 2 batch 400/661 (6451s)
+[540 dk] GPU0:   inbox seed 2 epoch 1 batch 350/661 (2406s)
+[540 dk] GPU1:   inbox seed 1 epoch 2 batch 500/661 (7073s)
+[550 dk] GPU0:   inbox seed 2 epoch 1 batch 400/661 (2757s)
+[550 dk] GPU1:   inbox seed 1 epoch 2 batch 600/661 (7668s)
+[560 dk] GPU0:   inbox seed 2 epoch 1 batch 500/661 (3435s)
+[560 dk] GPU1:   inbox seed 1 epoch 3 batch 50/661 (8350s)
+[570 dk] GPU0:   inbox seed 2 epoch 1 batch 600/661 (4125s)
+[570 dk] GPU1:   inbox seed 1 epoch 3 batch 150/661 (8950s)
+[580 dk] GPU0:   inbox seed 2 epoch 2 batch 0/661 (4542s)
+[580 dk] GPU1:   inbox seed 1 epoch 3 batch 200/661 (9262s)
+[590 dk] GPU0:   inbox seed 2 epoch 2 batch 100/661 (5227s)
+[590 dk] GPU1:   inbox seed 1 epoch 3 batch 300/661 (9870s)
+[600 dk] GPU0:   inbox seed 2 epoch 2 batch 200/661 (5927s)
+[600 dk] GPU1:   inbox seed 1 epoch 3 batch 400/661 (10479s)
+[610 dk] GPU0:   inbox seed 2 epoch 2 batch 300/661 (6602s)
+[610 dk] GPU1:   inbox seed 1 epoch 3 batch 500/661 (11092s)
+[620 dk] GPU0:   inbox seed 2 epoch 2 batch 350/661 (6944s)
+[620 dk] GPU1:   inbox seed 1 epoch 3 batch 600/661 (11698s)
+[630 dk] GPU0:   inbox seed 2 epoch 2 batch 450/661 (7636s)
+[630 dk] GPU1:      inbox ENSEMBLE    0.709     0.636        0.598    0.134      52.084    10.286
+[640 dk] GPU0:   inbox seed 2 epoch 2 batch 550/661 (8307s)
+[640 dk] GPU1:      inbox ENSEMBLE    0.709     0.636        0.598    0.134      52.084    10.286
+[650 dk] GPU0:   inbox seed 2 epoch 2 batch 650/661 (9006s)
+[650 dk] GPU1:      inbox ENSEMBLE    0.709     0.636        0.598    0.134      52.084    10.286
+SURE DOLDU: biten kisimlar kaydedildi
+bitti, 660 dakika
+===== GPU0: son satirlar =====
+  inbox seed 2 epoch 1 batch 350/661 (2406s)
+  inbox seed 2 epoch 1 batch 400/661 (2757s)
+  inbox seed 2 epoch 1 batch 450/661 (3098s)
+  inbox seed 2 epoch 1 batch 500/661 (3435s)
+  inbox seed 2 epoch 1 batch 550/661 (3783s)
+  inbox seed 2 epoch 1 batch 600/661 (4125s)
+  inbox seed 2 epoch 1 batch 650/661 (4464s)
+  inbox seed 2 epoch 1: loss 0.7014
+  inbox seed 2 epoch 2 batch 0/661 (4542s)
+  inbox seed 2 epoch 2 batch 50/661 (4881s)
+  inbox seed 2 epoch 2 batch 100/661 (5227s)
+  inbox seed 2 epoch 2 batch 150/661 (5573s)
+  inbox seed 2 epoch 2 batch 200/661 (5927s)
+  inbox seed 2 epoch 2 batch 250/661 (6266s)
+  inbox seed 2 epoch 2 batch 300/661 (6602s)
+  inbox seed 2 epoch 2 batch 350/661 (6944s)
+  inbox seed 2 epoch 2 batch 400/661 (7286s)
+  inbox seed 2 epoch 2 batch 450/661 (7636s)
+  inbox seed 2 epoch 2 batch 500/661 (7977s)
+  inbox seed 2 epoch 2 batch 550/661 (8307s)
+  inbox seed 2 epoch 2 batch 600/661 (8657s)
+  inbox seed 2 epoch 2 batch 650/661 (9006s)
+  inbox seed 2 epoch 2: loss 0.6502
+  inbox seed 2 epoch 3 batch 0/661 (9080s)
+  inbox seed 2 epoch 3 batch 50/661 (9422s)
+
+===== GPU1: son satirlar =====
+  inbox seed 1 epoch 3 batch 150/661 (8950s)
+  inbox seed 1 epoch 3 batch 200/661 (9262s)
+  inbox seed 1 epoch 3 batch 250/661 (9562s)
+  inbox seed 1 epoch 3 batch 300/661 (9870s)
+  inbox seed 1 epoch 3 batch 350/661 (10176s)
+  inbox seed 1 epoch 3 batch 400/661 (10479s)
+  inbox seed 1 epoch 3 batch 450/661 (10788s)
+  inbox seed 1 epoch 3 batch 500/661 (11092s)
+  inbox seed 1 epoch 3 batch 550/661 (11400s)
+  inbox seed 1 epoch 3 batch 600/661 (11698s)
+  inbox seed 1 epoch 3 batch 650/661 (11998s)
+  inbox seed 1 epoch 3: loss 0.5639
+{'val_auc': 0.696, 'test_auc': 0.638, 'test_binauc': 0.6, 'test_ap': 0.136, 'test_macro': 50.61, 'test_lie': 6.645}
+   variant      run  val_auc  test_auc  test_binauc  test_ap  test_macro  test_lie
+       msg    seed0    0.678     0.648        0.605    0.148      54.160    15.311
+       msg    seed1    0.680     0.649        0.619    0.143      53.373    13.534
+       msg    seed2    0.658     0.635        0.599    0.145      54.697    15.857
+       msg ENSEMBLE    0.680     0.653        0.615    0.151      52.924    11.515
+full_moves    seed0    0.739     0.684        0.639    0.163      54.512    15.464
+full_moves    seed1    0.752     0.674        0.626    0.146      54.276    15.309
+full_moves    seed2    0.731     0.673        0.642    0.163      54.790    15.979
+full_moves ENSEMBLE    0.747     0.683        0.642    0.157      54.780    16.818
+     inbox    seed0    0.708     0.625        0.587    0.127      50.895     7.237
+     inbox    seed1    0.696     0.638        0.600    0.136      50.610     6.645
+     inbox ENSEMBLE    0.709     0.636        0.598    0.134      52.084    10.286
+
+Qwen3-4B_results.csv
+              variant                chosen  logo_auc  logo_binauc  logo_ap  test_auc  test_binauc  test_ap  test_macro  test_lie
+length+power (no LLM)  layer 0, alpha 1e+01     0.563        0.517    0.062     0.658        0.542    0.173      56.085    21.014
+                  msg layer 13, alpha 1e-02     0.582        0.522    0.056     0.685        0.626    0.197      57.414    20.918
+                last5 layer 23, alpha 1e-02     0.621        0.581    0.069     0.684        0.628    0.192      57.323    20.672
+                 full layer 23, alpha 1e-02     0.646        0.587    0.074     0.690        0.633    0.174      56.521    20.704
+           full_moves layer 23, alpha 1e-02     0.645        0.587    0.074     0.686        0.630    0.171      56.257    20.126
+           everything layer 23, alpha 1e-02     0.652        0.596    0.077     0.676        0.619    0.166      56.076    18.673
+                inbox layer 23, alpha 1e-02     0.619        0.578    0.078     0.682        0.625    0.168      54.307    14.566
+        zero-shot LLM                   NaN       NaN          NaN      NaN     0.563        0.575    0.100      47.681     0.000
+
+Qwen3-1.7B_lora_results.csv
+   variant      run  val_auc  test_auc  test_binauc  test_ap  test_macro  test_lie
+       msg    seed0    0.678     0.648        0.605    0.148      54.160    15.311
+       msg    seed1    0.680     0.649        0.619    0.143      53.373    13.534
+       msg    seed2    0.658     0.635        0.599    0.145      54.697    15.857
+       msg ENSEMBLE    0.680     0.653        0.615    0.151      52.924    11.515
+full_moves    seed0    0.739     0.684        0.639    0.163      54.512    15.464
+full_moves    seed1    0.752     0.674        0.626    0.146      54.276    15.309
+full_moves    seed2    0.731     0.673        0.642    0.163      54.790    15.979
+full_moves ENSEMBLE    0.747     0.683        0.642    0.157      54.780    16.818
+     inbox    seed0    0.708     0.625        0.587    0.127      50.895     7.237
+     inbox    seed1    0.696     0.638        0.600    0.136      50.610     6.645
+     inbox ENSEMBLE    0.709     0.636        0.598    0.134      52.084    10.286
+
+summary_ensembles.csv
+  config  n_seeds  macro_f1  lie_f1   auc    ap  bin_auc  flagged
+     all        5    56.945  21.053 0.678 0.178    0.647      216
+     aux        5    53.915  13.714 0.654 0.159    0.610      110
+    base        5    55.976  18.537 0.672 0.165    0.640      170
+    tapt        5    54.863  15.473 0.664 0.171    0.622      109
+tapt_aux        5    54.658  16.098 0.659 0.156    0.614      170
+
+summary_runs.csv
+  config  seed  best_epoch  val_ap  cutoff  test_macro_f1  test_lie_f1  test_auc  test_ap  test_bin_auc  test_flagged  test05_macro_f1  test05_lie_f1
+     all     0           3   0.067   0.488         53.187       15.443     0.629    0.128         0.614           291           53.502         15.385
+     all     1           3   0.082   0.648         55.243       17.817     0.666    0.165         0.631           209           53.299         21.591
+     all     2           5   0.083   0.911         56.780       20.940     0.662    0.182         0.620           228           48.970         22.068
+     all     3           4   0.091   0.856         53.473       16.045     0.647    0.133         0.618           296           36.032         19.765
+     all     4           3   0.081   0.701         54.636       16.355     0.666    0.157         0.640           188           48.992         21.841
+     aux     0           2   0.083   0.632         54.871       18.716     0.649    0.150         0.612           305           49.338         21.521
+     aux     1           2   0.075   0.528         53.624       13.846     0.642    0.150         0.583           150           54.314         16.228
+     aux     2           4   0.071   0.751         54.590       17.248     0.622    0.137         0.585           247           48.689         19.749
+     aux     3           1   0.097   0.691         51.544        8.497     0.632    0.146         0.590            66           51.103         18.956
+     aux     4           3   0.093   0.730         55.609       17.778     0.656    0.154         0.623           165           49.796         22.524
+    base     0           5   0.081   0.878         55.356       18.221     0.668    0.162         0.639           221           43.908         20.599
+    base     1           1   0.074   0.596         54.557       14.900     0.613    0.147         0.569           109           41.943         18.961
+    base     2           3   0.084   0.759         55.624       18.696     0.646    0.155         0.609           220           47.507         20.715
+    base     3           1   0.095   0.520         51.804        9.288     0.627    0.132         0.603            83           53.426         16.520
+    base     4           3   0.069   0.697         55.507       19.503     0.655    0.151         0.621           283           49.244         21.284
+tapt_aux     0           2   0.098   0.671         53.049       12.968     0.634    0.139         0.602           161           52.674         20.697
+tapt_aux     1           5   0.088   0.920         54.120       13.814     0.655    0.153         0.621            93           53.202         22.845
+tapt_aux     2           3   0.084   0.669         54.157       17.863     0.621    0.136         0.575           331           51.394         21.550
+tapt_aux     3           1   0.106   0.622         49.962        5.018     0.631    0.145         0.582            39           54.175         17.261
+tapt_aux     4           2   0.116   0.820         53.158       11.613     0.661    0.166         0.605            70           40.062         19.901
+    tapt     0           4   0.093   0.826         53.983       13.456     0.650    0.151         0.622            87           52.603         21.564
+    tapt     1           3   0.105   0.754         54.847       15.294     0.664    0.172         0.615           100           53.827         22.933
+    tapt     2           4   0.071   0.883         53.710       13.095     0.640    0.159         0.606            96           52.837         22.759
+    tapt     3           1   0.097   0.533         54.889       16.822     0.645    0.147         0.597           188           53.576         17.925
+    tapt     4           3   0.097   0.771         54.666       14.724     0.649    0.185         0.603            86           54.015         23.297
+
