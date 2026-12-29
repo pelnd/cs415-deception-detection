@@ -115,26 +115,22 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 
 ## How the models are doing
 
-**Progress report models** (test games, from the report):
+One table for all RoBERTa models, old and new, so they can be compared on validation AP (chance ≈ 4). Test scores exist only for the progress report models; the new setups are scored on test once, at the end.
 
-| Model | Test macro F1 / lie F1 |
-|---|---|
-| Peskov: Context LSTM + power (best) | 57.2 / 27.0 |
-| Human receivers | 58.1 / 22.5 |
-| Bag of words + power (ours) | 54.7 / 19.8 |
-| Logistic regression, length only | 55.8 / 17.4 |
-| RoBERTa (c) power, 5-seed ensemble | 55.7 / 21.6 |
-| RoBERTa (e) + sentiment + old tone, 5-seed ensemble | 57.1 / 20.6 |
+| Model | Val AP, mean over 5 seeds | Val AP, ensemble | Test macro F1 / lie F1 (ensemble) |
+|---|---|---|---|
+| (c) power | 8.0 | – | 55.7 / 21.6 |
+| (d) + sentiment | 6.7 | – | 54.6 / 16.4 |
+| (e) + sentiment + old tone change | 8.4 | – | 57.1 / 20.6 |
+| L (power + length) | 7.9 | 7.7 | not scored yet |
+| LT (+ new tone change) | 9.1 | 10.1 | not scored yet |
+| LST (+ sentiment + new tone change) | 8.6 | 10.0 | not scored yet |
+| L_long (longer context) | 10.1 | 13.4 | not scored yet |
+| LT_long (longer context + new tone change) | 10.2 | 13.0 | not scored yet |
 
-**New RoBERTa setups** (step 27, notebook 26), validation only, test not scored yet. Chance AP ≈ 4.
+The ensemble val AP of (c)–(e) is not computed yet: it needs the saved predictions in Doğukan's `outputs/`.
 
-| Setup | Val AP, mean over 5 seeds | Val AP, ensemble |
-|---|---|---|
-| L (power + length) | 7.9 | 7.7 |
-| LT (+ new tone change) | 9.1 | 10.1 |
-| LST (+ sentiment + new tone change) | 8.6 | 10.0 |
-| L_long (longer context) | 10.1 | 13.4 |
-| LT_long (longer context + new tone change) | 10.2 | 13.0 |
+For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, human receivers 58.1 / 22.5, bag of words + power 54.7 / 19.8, length-only logistic regression 55.8 / 17.4.
 
 - **Longer context** is the clearest gain so far.
 - **New tone change** helps with the short context, not with the long one.
