@@ -107,7 +107,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 24. New tone-change features
 - [x] 25. Logistic regression with the new features
 - [ ] 26. Per-game and precision / recall results on test
-  - new RoBERTa setups: notebook 28 (run on the GPU computer, where `outputs/new/` is)
+  - new RoBERTa setups: notebook 28 *(done)*
   - progress-report models (c)–(e): **Doğukan**, since it needs the saved predictions in his `outputs/`
 - [ ] 27. RoBERTa experiments
   - with length and the new tone change, no sentiment *(done on validation)*
@@ -117,18 +117,18 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 
 ## How the models are doing
 
-One table for all RoBERTa models, old and new, so they can be compared on validation AP (chance ≈ 4). Test scores exist only for the progress report models; the new setups are scored on test once, at the end.
+One table for all RoBERTa models, old and new: validation AP (chance ≈ 4) and test scores (new setups: notebook 28, scored once).
 
 | Model | Val AP, mean over 5 seeds | Val AP, ensemble | Test macro F1 / lie F1 (ensemble) |
 |---|---|---|---|
 | (c) power | 8.0 | – | 55.7 / 21.6 |
 | (d) + sentiment | 6.7 | – | 54.6 / 16.4 |
 | (e) + sentiment + old tone change | 8.4 | – | 57.1 / 20.6 |
-| L (power + length) | 7.9 | 7.7 | not scored yet |
-| LT (+ new tone change) | 9.1 | 10.1 | not scored yet |
-| LST (+ sentiment + new tone change) | 8.6 | 10.0 | not scored yet |
-| L_long (longer context) | 10.1 | 13.4 | not scored yet |
-| LT_long (longer context + new tone change) | 10.2 | 13.0 | not scored yet |
+| L (power + length) | 7.9 | 7.7 | 55.6 / 18.3 |
+| LT (+ new tone change) | 9.1 | 10.1 | 54.1 / 14.2 |
+| LST (+ sentiment + new tone change) | 8.6 | 10.0 | 54.5 / 14.7 |
+| L_long (longer context) | 10.1 | 13.4 | 55.3 / 17.8 |
+| LT_long (longer context + new tone change) | 10.2 | 13.0 | 54.0 / 16.6 |
 
 The ensemble val AP of (c)–(e) is not computed yet: it needs the saved predictions in Doğukan's `outputs/`.
 
@@ -150,6 +150,11 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 - Only modestly above chance across games; games differ a lot.
 - Tone change adds nothing with the long context (better in 4 of 10 games).
 - The length-only logistic regression does better under leave-one-game-out (53.4 / 12.3, notebook 25).
+
+**Test** (notebook 28):
+
+- No new setup beats (c), (e) or Peskov.
+- Longer context, tone change and sentiment give no reliable gain for RoBERTa.
 
 ## Where things are
 
