@@ -1,0 +1,12 @@
+-- at send time (previous, resolved turn) --
+sender attacked receiver last turn                   lie rate  7.07% (n= 2363)  vs   4.82%   OR=1.50 p=1.2e-05
+receiver attacked sender last turn                   lie rate  5.32% (n= 2331)  vs   5.10%   OR=1.05 p=6.5e-01
+sender supported receiver last turn                  lie rate  5.95% (n= 1377)  vs   5.06%   OR=1.19 p=1.6e-01
+-- after the turn resolves (next turn) --
+sender attacks receiver next turn                    lie rate 10.17% (n= 2831)  vs   4.14%   OR=2.62 p=5.7e-34
+betrayal onset: supported last turn, attacks next    lie rate 16.71% (n=  419)  vs   4.84%   OR=3.94 p=1.1e-18
+-- sentiment x action --
+very positive message (VADER>=0.5)                   lie rate  6.84% (n= 4607)  vs   4.51%   OR=1.55 p=2.7e-09
+positive AND sender attacks next turn                lie rate 15.26% (n=  734)  vs   4.68%   OR=3.67 p=5.3e-26
+positive AND NO attack next turn                     lie rate  5.24% (n= 3873)  vs   5.10%   OR=1.03 p=7.1e-01
+not positive AND attack next turn                    lie rate  8.39% (n= 2097)  vs   4.68%   OR=1.87 p=1.4e-11

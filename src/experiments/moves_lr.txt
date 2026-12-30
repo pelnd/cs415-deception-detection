@@ -1,0 +1,7 @@
+features                     LOGO-AUC LOGO-AP  test-AUC test-AP   (AP chance: dev 0.044, test 0.088)
+length                       0.616    0.068    0.667    0.167
+moves (4 flags)              0.575    0.057    0.612    0.119
+length + moves               0.627    0.077    0.703    0.222
+BoW                          0.540    0.065    0.572    0.137
+BoW + moves                  0.558    0.067    0.615    0.160
+BoW + length + moves         0.558    0.068    0.613    0.160

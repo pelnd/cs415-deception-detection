@@ -1,0 +1,21 @@
+messages matched to a movement phase: 17273 of 17289
+base lie rate 5.135%
+s_attacks_r {0: (14442, '4.15%'), 1: (2831, '10.17%')}
+s_supports_r {0: (15590, '5.30%'), 1: (1683, '3.57%')}
+r_attacks_s {0: (14491, '4.84%'), 1: (2782, '6.69%')}
+r_supports_s {0: (15555, '5.45%'), 1: (1718, '2.33%')}
+attack_no_support {'size': {0: 14629, 1: 2644}, 'mean': {0: 0.0421, 1: 0.1025}}
+
+per game: lie rate when sender attacks receiver vs not
+ game  1 split train  attack 16.93% (n= 697)  no attack  5.26% (n=1919)
+ game  2 split train  attack  3.22% (n= 373)  no attack  2.25% (n=2928)
+ game  3 split train  attack  4.37% (n= 252)  no attack  2.05% (n=1657)
+ game  4 split test   attack 25.32% (n= 308)  no attack  9.29% (n=1238)
+ game  5 split train  attack 16.42% (n=  67)  no attack  8.33% (n= 360)
+ game  6 split train  attack 16.98% (n=  53)  no attack  8.76% (n= 468)
+ game  7 split train  attack  0.67% (n= 149)  no attack  5.15% (n= 854)
+ game  8 split train  attack  2.00% (n= 200)  no attack  3.30% (n= 697)
+ game  9 split train  attack  6.99% (n= 143)  no attack  3.13% (n=1468)
+ game 10 split train  attack  6.10% (n=  82)  no attack  3.34% (n= 749)
+ game 11 split val    attack  6.22% (n= 193)  no attack  3.60% (n=1223)
+ game 12 split test   attack  5.41% (n= 314)  no attack  3.41% (n= 881)

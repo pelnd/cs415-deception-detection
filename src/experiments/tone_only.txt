@@ -1,0 +1,6 @@
+Tone change alone (28 Dec). GRU, dev AUC / test AUC: rhythm control .600/.600, sent_path .587/.572, tone_path .587/.589, tone_now .558/.578, pure_tone .553/.568, message .602/.645, message+rhythm .608/.645, message+tone_path .607/.637
+tone_path - rhythm -0.012 4/10 p=.432; tone_path - sent_path +0.001 p=.557; message+tone_path - message +0.006 p=.432
+Logistic, dev/test AUC, test macro/lie: T .547/.514 50.6/8.6; S .550/.555 51.3/11.8; S+T .574/.511 50.7/10.2; L .571/.667 56.2/19.1; L+T .576/.647 53.9/14.6 (L+T - L +.005 p=.625)
+RoBERTa (message + 5 previous messages, power, length) + tone change WITHOUT sentiment, Kaggle run cs415-tone-only, 37 min
+5 seeds: macro 54.3 +- 0.9, lie 15.4 +- 3.6; ensemble 55.7 / 18.7, test AUC .658 (without tone change: 53.2 +- 2.8, 13.3 +- 6.2; 55.6 / 17.5, .668)
+10 held-out games: .568 (games 1 2 3 5 6 7 8 9 10 11: .440 .530 .496 .584 .612 .568 .646 .645 .596 .565) against .563 without tone change: +.005, 5/10, p=.867
