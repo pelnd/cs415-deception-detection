@@ -116,6 +116,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 28. Try an LSTM model *(`src/experiments/plan27_28_30.py`)*
 - [x] 29. Rerun Peskov's best model over 20 seeds *(`src/peskov_rerun/`)*
 - [x] 30. Combine LSTM, Llama and RoBERTa *(`src/combine/`)*
+- [x] 31. Sentiment and tone change on top of Llama *(`src/combine/llama_sentiment.py`)*
 
 ## How the models are doing
 
@@ -197,6 +198,20 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 - The LSTM ranks as well as before (test AUC .696 vs .699) but gets 18.0 lie F1 instead of 24.9. The main difference is the cutoff (10 development games here, the validation game there), so its lie F1 depends heavily on the cutoff.
 - RoBERTa's 4.0 is a weakness of this setup: the cutoff comes from single-seed folds but is applied to a 5-seed average, which flags only 12 messages. With its own validation cutoff it scores 55.7 / 21.6.
 
+**Sentiment and tone change on top of Llama** (`src/combine/llama_sentiment.py`): the features are added to the classifier on Llama 3.1 8B with the last 5 messages, our best single model. All setups were fixed in advance and all are reported on test; none was selected there.
+
+| Setup | Development AUC, mean over 10 games | Test AUC | Test macro F1 / lie F1 |
+|---|---|---|---|
+| Llama | .642 | .698 | 58.5 / 24.4 |
+| + sentiment (8 scores) | .640 | .695 | 56.1 / 18.6 |
+| + sentiment + old tone change | .651 | .676 | 57.5 / 23.4 |
+| + new tone change | .648 | .696 | 58.6 / 24.3 |
+| + all | .654 | .675 | 57.0 / 22.4 |
+
+- **Sentiment adds nothing**: better in 3 of 10 development games, slightly lower on test.
+- **Tone change gives small development gains that do not hold on test.** The strongest comparison, tone change on top of sentiment, is better in 8 of 10 games (p = .027, not significant after Holm correction over the 5 comparisons) but lower on test (AUC −.018 [−.040, +.006]).
+- Same picture as for logistic regression (25) and RoBERTa (26–28): no reliable gain beyond message length and the text itself.
+
 ## Where things are
 
 | Path | What |
@@ -206,7 +221,7 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 | `src/test.ipynb` | steps 4–20 and 22, with results and conclusions |
 | `src/test_post_progress/` | steps 23–27: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`, `26_roberta_new.ipynb`, `27_roberta_logo.ipynb`, `28_test_scores.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
 | `src/experiments/` | LSTM / GRU, emotions, politeness, LLMs (Qwen, Llama, Gemma), comparison with humans; see its own README |
-| `src/combine/` | step 30: `lstm_msg.py` (LSTM runs), `llama_last5.py` (Llama states), `combine.py` (mixes and scores) |
+| `src/combine/` | step 30: `lstm_msg.py` (LSTM runs), `llama_last5.py` (Llama states), `combine.py` (mixes and scores); step 31: `llama_sentiment.py` |
 | `src/peskov_rerun/` | step 29: `train.py` (port of Peskov's Context LSTM + power), `summary.py` (spread over seeds) |
 | `src/test/` | helper modules, one per part: `baselines.py` (4–5), `sentiment.py` (6, 8), `folds.py` (9), `tone.py` (10), `lr_models.py` (12), `finetune.py` (13–17), `results.py` (18–19), `figures.py` (20) |
 | `figures/` | report figures, PNG and PDF (step 20) |
@@ -228,7 +243,7 @@ python src/peskov_rerun/train.py --seeds 1994 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 python src/peskov_rerun/summary.py
 ```
 
-For step 30, after step 3 of this list, from the repo root, one job at a time (about 1.5 hours in total on an RTX 3070 laptop GPU; downloads about 10 GB of Llama weights):
+For steps 30 and 31, after step 3 of this list, from the repo root, one job at a time (about 1.5 hours in total on an RTX 3070 laptop GPU; downloads about 10 GB of Llama weights):
 
 ```
 python -X utf8 src/combine/lstm_msg.py
@@ -237,6 +252,7 @@ python finetune_new.py --name c --features power --seed 0 --holdout 1    # repea
 cd ../..
 python -X utf8 src/combine/llama_last5.py
 python -X utf8 src/combine/combine.py            # development games; add --test for the final score
+python -X utf8 src/combine/llama_sentiment.py    # step 31, about 5 minutes
 ```
 
 GPU runs are not bit-for-bit reproducible, so re-running step 3 gives slightly different numbers (about ±1 F1 per seed).

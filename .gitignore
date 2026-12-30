@@ -14,6 +14,7 @@ data/
 cache/
 2020_acl_diplomacy-master/
 2020.acl-main.353.pdf
+original_codebase/
 
 # Models and training outputs
 checkpoints/
