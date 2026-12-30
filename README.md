@@ -114,7 +114,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
   - with a longer context *(done on validation)*
   - with leave-one-game-out *(done: L_long and LT_long, notebook 27)*
 - [x] 28. Try an LSTM model *(`src/experiments/plan27_28_30.py`)*
-- [x] 29. Rerun Peskov's best model over 20 seeds *(`src/peskov_rerun/`)*
+- [x] 29. Rerun Peskov's best model over 20 seeds, with their code and with our port *(`src/peskov_rerun/`)*
 - [x] 30. Combine LSTM, Llama and RoBERTa *(`src/combine/`)*
 - [x] 31. Sentiment and tone change on top of Llama *(`src/combine/llama_sentiment.py`)*
 
@@ -165,19 +165,20 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 - No new setup beats (c), (e) or Peskov.
 - Longer context, tone change and sentiment give no reliable gain for RoBERTa.
 
-**Peskov's best model over 20 seeds** (`src/peskov_rerun/`): our PyTorch port of their Context LSTM + power, with the settings of their config, which uses one fixed seed (1994). Test games:
+**Peskov's best model over 20 seeds** (`src/peskov_rerun/`): their Context LSTM + power, run with their own unmodified code and with our PyTorch port, on the same 20 seeds. Their config uses one fixed seed (1994). Test games, macro F1 / lie F1:
 
-| | Macro F1 | Lie F1 |
+| | Their code | Our port |
 |---|---|---|
-| Published | 57.2 | 27.0 |
-| Our rerun, mean ± std over 20 seeds | 56.4 ± 1.2 | 21.1 ± 3.2 |
-| Our rerun, lowest to highest seed | 53.9–58.2 | 14.8–26.0 |
-| Our rerun, seed 1994 | 55.7 | 20.9 |
+| Mean ± std over 20 seeds | 56.0 ± 2.0 / 19.3 ± 5.0 | 56.4 ± 1.2 / 21.1 ± 3.2 |
+| Lowest to highest seed | 49.3–58.7 / 3.7–27.1 | 53.9–58.2 / 14.8–26.0 |
+| Seed 1994 | 54.9 / 16.3 | 55.7 / 20.9 |
+| Seeds reaching the published 57.2 / 27.0 | 4 / 1 of 20 | 5 / 0 of 20 |
 
-- 5 of 20 seeds reach the published macro F1; none reaches the published lie F1.
-- Scoring only the 2,475 receiver-labelled messages does not explain the gap (lie F1 19.2).
-- So single-run comparisons with 27.0 are unreliable. This does not show that the published number is wrong: ours is a port, and a small difference from their code could explain part of the gap.
-- For comparison, single-run means over 5 seeds: message-only LSTM (28) 57.5 / 23.1 ± 1.7, RoBERTa (e) 54.8 / 16.6 ± 3.3 (its cutoff is tuned on validation, the rerun uses 0.5).
+- The published macro F1 is within the normal range of this model. The published lie F1 is at the high end: only one of their 20 seeds reaches it (seed 11, 58.7 / 27.1).
+- Their code and our port do not differ significantly (Mann–Whitney p = .44 for macro F1, .20 for lie F1), so an error in the port is an unlikely reason for the gap.
+- Scoring only the 2,475 receiver-labelled messages does not explain the gap either (lie F1 19.2, port).
+- So single-run comparisons with 27.0 are unreliable. This does not show that the published number is wrong: their repository does not say which PyTorch version they used (we used 1.8.1), so our seed 1994 is not an exact repeat of their run.
+- For comparison, single-run means over 5 seeds: message-only LSTM (28) 57.5 / 23.1 ± 1.7, RoBERTa (e) 54.8 / 16.6 ± 3.3 (its cutoff is tuned on validation, the reruns use 0.5).
 
 **LSTM and LLMs** (`src/experiments/`): the best test scores are the message-only LSTM ensemble (58.6 / 24.9) and Llama 3.1 8B with the last 5 messages (58.7 / 24.7). Many models were scored on test, so the best one is partly luck.
 
@@ -222,7 +223,7 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 | `src/test_post_progress/` | steps 23–27: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`, `26_roberta_new.ipynb`, `27_roberta_logo.ipynb`, `28_test_scores.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
 | `src/experiments/` | LSTM / GRU, emotions, politeness, LLMs (Qwen, Llama, Gemma), comparison with humans; see its own README |
 | `src/combine/` | step 30: `lstm_msg.py` (LSTM runs), `llama_last5.py` (Llama states), `combine.py` (mixes and scores); step 31: `llama_sentiment.py` |
-| `src/peskov_rerun/` | step 29: `train.py` (port of Peskov's Context LSTM + power), `summary.py` (spread over seeds) |
+| `src/peskov_rerun/` | step 29: `train.py` (port of Peskov's Context LSTM + power), `summary.py` (spread over seeds), `run_original.sh` (their own code), `compare_original.py` (their code next to the port) |
 | `src/test/` | helper modules, one per part: `baselines.py` (4–5), `sentiment.py` (6, 8), `folds.py` (9), `tone.py` (10), `lr_models.py` (12), `finetune.py` (13–17), `results.py` (18–19), `figures.py` (20) |
 | `figures/` | report figures, PNG and PDF (step 20) |
 | `report/` | progress report in LaTeX (IEEE two-column): `main.tex`, `references.bib`, built `main.pdf`; build with `latexmk -pdf main.tex` from `report/` |
@@ -235,12 +236,25 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 3. From `src/`: `bash test/run_finetune.sh` — the 15 fine-tuning runs, about 4 minutes each on an RTX 3070 laptop GPU. Finished runs are skipped, so it can be restarted.
 4. Run `src/test.ipynb` from `src/`. VADER and RoBERTa sentiment are computed on first use and cached in `cache/`; figures are written to `figures/`.
 
-For step 29, download [glove-twitter-200.gz](https://github.com/piskvorky/gensim-data/releases/download/glove-twitter-200/glove-twitter-200.gz) (795 MB; keep it outside the repo), then run from the repo root (about 1 minute per seed; one job at a time on an 8 GB GPU):
+For step 29, our port: download [glove-twitter-200.gz](https://github.com/piskvorky/gensim-data/releases/download/glove-twitter-200/glove-twitter-200.gz) (795 MB; keep it outside the repo), then run from the repo root (about 1 minute per seed; one job at a time on an 8 GB GPU):
 
 ```
 python src/peskov_rerun/train.py --glove PATH/glove-twitter-200.gz
 python src/peskov_rerun/train.py --seeds 1994 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 python src/peskov_rerun/summary.py
+```
+
+Step 29, their own code: needs Linux or WSL with a GPU, about 2 minutes per seed. In `~/peskov_orig` (or set `PESKOV_ENV`), put:
+
+- `venv/`: Python 3.7 with `allennlp==0.9.0`, `torch==1.8.1+cu111`, `spacy==2.1.9`, `numpy==1.18.5`, and other packages from before 15 June 2020
+- `code/`: a copy of [their repository](https://github.com/DenisPeskov/2020_acl_diplomacy)
+- `glove/glove.twitter.27B.zip`: the Stanford GloVe Twitter vectors (1.5 GB)
+
+Then, from the repo root:
+
+```
+bash src/peskov_rerun/run_original.sh "$PWD/outputs/peskov_original" 1994 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+python src/peskov_rerun/compare_original.py
 ```
 
 For steps 30 and 31, after step 3 of this list, from the repo root, one job at a time (about 1.5 hours in total on an RTX 3070 laptop GPU; downloads about 10 GB of Llama weights):
