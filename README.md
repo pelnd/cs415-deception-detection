@@ -115,7 +115,7 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
   - with leave-one-game-out *(done: L_long and LT_long, notebook 27)*
 - [x] 28. Try an LSTM model *(`src/experiments/plan27_28_30.py`)*
 - [x] 29. Rerun Peskov's best model over 20 seeds *(`src/peskov_rerun/`)*
-- [ ] 30. Combine LSTM, Llama and RoBERTa *(needs the saved LSTM and Llama predictions; choose the mix on the development games, score test once)*
+- [x] 30. Combine LSTM, Llama and RoBERTa *(`src/combine/`)*
 
 ## How the models are doing
 
@@ -180,6 +180,23 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 
 **LSTM and LLMs** (`src/experiments/`): the best test scores are the message-only LSTM ensemble (58.6 / 24.9) and Llama 3.1 8B with the last 5 messages (58.7 / 24.7). Many models were scored on test, so the best one is partly luck.
 
+**Combining LSTM, Llama and RoBERTa** (`src/combine/`): equal-weight averages of the message-only LSTM, Llama 3.1 8B with the last 5 messages, and RoBERTa (c). All three were rerun to get out-of-game scores. The mix and its cutoff were chosen on the 10 development games; only the chosen mix, LSTM + Llama, was scored on test, once.
+
+| Model | Development AUC, mean over 10 games | Test macro F1 [95% interval] | Test lie F1 [95% interval] | Test AUC |
+|---|---|---|---|---|
+| LSTM + Llama (chosen) | .638 | 58.6 [55.0, 61.8] | 26.1 [18.5, 32.7] | .723 |
+| LSTM + Llama + RoBERTa | .631 | – | – | – |
+| Llama + RoBERTa | .630 | – | – | – |
+| LSTM + RoBERTa | .591 | – | – | – |
+| Llama | .642 | 58.5 [54.8, 62.0] | 24.4 [16.4, 32.0] | .698 |
+| LSTM | .592 | 56.0 [53.0, 58.6] | 18.0 [12.2, 23.1] | .696 |
+| RoBERTa (c) | .557 | 49.7 [47.8, 51.5] | 4.0 [0.0, 8.0] | .673 |
+
+- 26.1 is our highest test lie F1, but **not evidence that combining helps**: on the development games the mix is no better than Llama alone (better in 4 of 10 games, p = .49), and the test intervals overlap almost completely.
+- The reruns match `src/experiments/`: development AUC .592 vs .591 (LSTM) and .642 vs .638 (Llama); Llama's test scores match too (58.5 / 24.4 vs 58.7 / 24.7).
+- The LSTM ranks as well as before (test AUC .696 vs .699) but gets 18.0 lie F1 instead of 24.9. The main difference is the cutoff (10 development games here, the validation game there), so its lie F1 depends heavily on the cutoff.
+- RoBERTa's 4.0 is a weakness of this setup: the cutoff comes from single-seed folds but is applied to a 5-seed average, which flags only 12 messages. With its own validation cutoff it scores 55.7 / 21.6.
+
 ## Where things are
 
 | Path | What |
@@ -189,6 +206,7 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 | `src/test.ipynb` | steps 4–20 and 22, with results and conclusions |
 | `src/test_post_progress/` | steps 23–27: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`, `26_roberta_new.ipynb`, `27_roberta_logo.ipynb`, `28_test_scores.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
 | `src/experiments/` | LSTM / GRU, emotions, politeness, LLMs (Qwen, Llama, Gemma), comparison with humans; see its own README |
+| `src/combine/` | step 30: `lstm_msg.py` (LSTM runs), `llama_last5.py` (Llama states), `combine.py` (mixes and scores) |
 | `src/peskov_rerun/` | step 29: `train.py` (port of Peskov's Context LSTM + power), `summary.py` (spread over seeds) |
 | `src/test/` | helper modules, one per part: `baselines.py` (4–5), `sentiment.py` (6, 8), `folds.py` (9), `tone.py` (10), `lr_models.py` (12), `finetune.py` (13–17), `results.py` (18–19), `figures.py` (20) |
 | `figures/` | report figures, PNG and PDF (step 20) |
@@ -208,6 +226,17 @@ For step 29, download [glove-twitter-200.gz](https://github.com/piskvorky/gensim
 python src/peskov_rerun/train.py --glove PATH/glove-twitter-200.gz
 python src/peskov_rerun/train.py --seeds 1994 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
 python src/peskov_rerun/summary.py
+```
+
+For step 30, after step 3 of this list, from the repo root, one job at a time (about 1.5 hours in total on an RTX 3070 laptop GPU; downloads about 10 GB of Llama weights):
+
+```
+python -X utf8 src/combine/lstm_msg.py
+cd src/test_post_progress
+python finetune_new.py --name c --features power --seed 0 --holdout 1    # repeat for games 2 3 5 6 7 8 9 10 11
+cd ../..
+python -X utf8 src/combine/llama_last5.py
+python -X utf8 src/combine/combine.py            # development games; add --test for the final score
 ```
 
 GPU runs are not bit-for-bit reproducible, so re-running step 3 gives slightly different numbers (about ±1 F1 per seed).
