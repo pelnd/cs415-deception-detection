@@ -41,7 +41,7 @@ score(test["is_lie"], predictions)   # predictions: 0 or 1 for each message
 → Sentiment adds very little, but the change of sentiment gives us something to work with. Leaning towards continuing.
 
 **2. Removing the length confound**\
-→ Done for sentiment and tone change (23–25). Still to do: give RoBERTa length as an input too.
+→ Done for sentiment and tone change (23–25), and RoBERTa now gets length as an input (setup L, 26).
 
 **3. More robust model selection**\
 → Run RoBERTa with leave-one-game-out, so H3/H4 don't rest on one test game. Options:
@@ -53,7 +53,7 @@ score(test["is_lie"], predictions)   # predictions: 0 or 1 for each message
 → No difference (24). Comparing the sender with their own earlier messages works better, so use that in RoBERTa.
 
 **5. Politeness** *(optional)*\
-→ Would need the same length checks as 23–24. Stays optional.
+→ Tried together with sentiment and two-sided tone change (`src/experiments/`): 58.2 / 24.2 on test, but no reliable gain across the development games.
 
 ### Other directions to explore
 
@@ -64,7 +64,7 @@ score(test["is_lie"], predictions)   # predictions: 0 or 1 for each message
 → 5 messages is short; Peskov's LSTM reads the whole conversation.
 
 **Our own LSTM**\
-→ Does tone change / sentiment help a Peskov-style model?
+→ Does tone change / sentiment help a Peskov-style model? LSTM without them: done (28). Peskov's own model over 20 seeds: done (29).
 
 ## A rough idea of the steps
 
@@ -106,14 +106,16 @@ Optional: politeness features (needs 1), feeding into 12 and 16.
 - [x] 23. Length-controlled sentiment
 - [x] 24. New tone-change features
 - [x] 25. Logistic regression with the new features
-- [ ] 26. Per-game and precision / recall results on test
-  - new RoBERTa setups: notebook 28 *(done)*
-  - progress-report models (c)–(e): **Doğukan**, since it needs the saved predictions in his `outputs/`
-- [ ] 27. RoBERTa experiments
+- [x] 26. Per-game and precision / recall results on test
+  - new RoBERTa setups: notebook 28
+  - progress-report models (c)–(e): table below
+- [x] 27. RoBERTa experiments
   - with length and the new tone change, no sentiment *(done on validation)*
   - with a longer context *(done on validation)*
   - with leave-one-game-out *(done: L_long and LT_long, notebook 27)*
-- [ ] 28. Try an LSTM model
+- [x] 28. Try an LSTM model *(`src/experiments/plan27_28_30.py`)*
+- [x] 29. Rerun Peskov's best model over 20 seeds *(`src/peskov_rerun/`)*
+- [ ] 30. Combine LSTM, Llama and RoBERTa *(needs the saved LSTM and Llama predictions; choose the mix on the development games, score test once)*
 
 ## How the models are doing
 
@@ -121,16 +123,22 @@ One table for all RoBERTa models, old and new: validation AP (chance ≈ 4) and 
 
 | Model | Val AP, mean over 5 seeds | Val AP, ensemble | Test macro F1 / lie F1 (ensemble) |
 |---|---|---|---|
-| (c) power | 8.0 | – | 55.7 / 21.6 |
-| (d) + sentiment | 6.7 | – | 54.6 / 16.4 |
-| (e) + sentiment + old tone change | 8.4 | – | 57.1 / 20.6 |
+| (c) power | 8.0 | 9.7 | 55.7 / 21.6 |
+| (d) + sentiment | 6.7 | 7.8 | 54.6 / 16.4 |
+| (e) + sentiment + old tone change | 8.4 | 11.1 | 57.1 / 20.6 |
 | L (power + length) | 7.9 | 7.7 | 55.6 / 18.3 |
 | LT (+ new tone change) | 9.1 | 10.1 | 54.1 / 14.2 |
 | LST (+ sentiment + new tone change) | 8.6 | 10.0 | 54.5 / 14.7 |
 | L_long (longer context) | 10.1 | 13.4 | 55.3 / 17.8 |
 | LT_long (longer context + new tone change) | 10.2 | 13.0 | 54.0 / 16.6 |
 
-The ensemble val AP of (c)–(e) is not computed yet: it needs the saved predictions in Doğukan's `outputs/`.
+Models (c)–(e) on test, per game (5-seed ensembles; game 4 has 193 lies, game 12 has 47):
+
+| Model | Precision / recall | Game 4 macro / lie F1 | Game 12 macro / lie F1 |
+|---|---|---|---|
+| (c) | 17.5 / 28.3 | 54.2 / 23.4 | 54.9 / 14.5 |
+| (d) | 18.1 / 15.0 | 53.7 / 17.9 | 53.7 / 10.9 |
+| (e) | 25.0 / 17.5 | 57.2 / 23.6 | 52.4 / 7.8 |
 
 For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, human receivers 58.1 / 22.5, bag of words + power 54.7 / 19.8, length-only logistic regression 55.8 / 17.4.
 
@@ -156,6 +164,22 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 - No new setup beats (c), (e) or Peskov.
 - Longer context, tone change and sentiment give no reliable gain for RoBERTa.
 
+**Peskov's best model over 20 seeds** (`src/peskov_rerun/`): our PyTorch port of their Context LSTM + power, with the settings of their config, which uses one fixed seed (1994). Test games:
+
+| | Macro F1 | Lie F1 |
+|---|---|---|
+| Published | 57.2 | 27.0 |
+| Our rerun, mean ± std over 20 seeds | 56.4 ± 1.2 | 21.1 ± 3.2 |
+| Our rerun, lowest to highest seed | 53.9–58.2 | 14.8–26.0 |
+| Our rerun, seed 1994 | 55.7 | 20.9 |
+
+- 5 of 20 seeds reach the published macro F1; none reaches the published lie F1.
+- Scoring only the 2,475 receiver-labelled messages does not explain the gap (lie F1 19.2).
+- So single-run comparisons with 27.0 are unreliable. This does not show that the published number is wrong: ours is a port, and a small difference from their code could explain part of the gap.
+- For comparison, single-run means over 5 seeds: message-only LSTM (28) 57.5 / 23.1 ± 1.7, RoBERTa (e) 54.8 / 16.6 ± 3.3 (its cutoff is tuned on validation, the rerun uses 0.5).
+
+**LSTM and LLMs** (`src/experiments/`): the best test scores are the message-only LSTM ensemble (58.6 / 24.9) and Llama 3.1 8B with the last 5 messages (58.7 / 24.7). Many models were scored on test, so the best one is partly luck.
+
 ## Where things are
 
 | Path | What |
@@ -163,7 +187,9 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 | `src/data_loader.py`, `src/scoring.py` | shared loader and scorer (steps 1–2) |
 | `src/03_dataset_stats.ipynb` | step 3 |
 | `src/test.ipynb` | steps 4–20 and 22, with results and conclusions |
-| `src/test_post_progress/` | steps 23–25: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
+| `src/test_post_progress/` | steps 23–27: `23_length_controlled_sentiment.ipynb`, `24_tone_change_new.ipynb`, `25_lr_new_features.ipynb`, `26_roberta_new.ipynb`, `27_roberta_logo.ipynb`, `28_test_scores.ipynb`. Run 23 first: it caches the RoBERTa sentence labels in `cache/` |
+| `src/experiments/` | LSTM / GRU, emotions, politeness, LLMs (Qwen, Llama, Gemma), comparison with humans; see its own README |
+| `src/peskov_rerun/` | step 29: `train.py` (port of Peskov's Context LSTM + power), `summary.py` (spread over seeds) |
 | `src/test/` | helper modules, one per part: `baselines.py` (4–5), `sentiment.py` (6, 8), `folds.py` (9), `tone.py` (10), `lr_models.py` (12), `finetune.py` (13–17), `results.py` (18–19), `figures.py` (20) |
 | `figures/` | report figures, PNG and PDF (step 20) |
 | `report/` | progress report in LaTeX (IEEE two-column): `main.tex`, `references.bib`, built `main.pdf`; build with `latexmk -pdf main.tex` from `report/` |
@@ -176,8 +202,16 @@ For reference on test (macro F1 / lie F1): Peskov's best model 57.2 / 27.0, huma
 3. From `src/`: `bash test/run_finetune.sh` — the 15 fine-tuning runs, about 4 minutes each on an RTX 3070 laptop GPU. Finished runs are skipped, so it can be restarted.
 4. Run `src/test.ipynb` from `src/`. VADER and RoBERTa sentiment are computed on first use and cached in `cache/`; figures are written to `figures/`.
 
+For step 29, download [glove-twitter-200.gz](https://github.com/piskvorky/gensim-data/releases/download/glove-twitter-200/glove-twitter-200.gz) (795 MB; keep it outside the repo), then run from the repo root (about 1 minute per seed; one job at a time on an 8 GB GPU):
+
+```
+python src/peskov_rerun/train.py --glove PATH/glove-twitter-200.gz
+python src/peskov_rerun/train.py --seeds 1994 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+python src/peskov_rerun/summary.py
+```
+
 GPU runs are not bit-for-bit reproducible, so re-running step 3 gives slightly different numbers (about ±1 F1 per seed).
 
 ## Out of scope (only if time is left)
 
-LLM-labelled extra games, emotion features, PU-Lie re-run, full Context LSTM reproduction.
+LLM-labelled extra games, PU-Lie re-run.
