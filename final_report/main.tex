@@ -1,0 +1,306 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\graphicspath{{figures/}}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\pz}{\phantom{0}}
+
+\definecolor{cblue}{HTML}{2A78D6}
+\definecolor{corange}{HTML}{EB6834}
+\definecolor{caqua}{HTML}{1BAF7A}
+\definecolor{cgrey}{HTML}{9A9893}
+\definecolor{cink}{HTML}{52514E}
+
+\begin{document}
+
+\title{Does Sentiment Help Catch a Liar?\\
+Sentiment, Tone Change and Language Models for Deception Detection in \textit{Diplomacy}}
+
+\author{
+\IEEEauthorblockN{Do\u{g}ukan Do\u{g}an}
+\IEEEauthorblockA{Student ID: 31053}
+\and
+\IEEEauthorblockN{Pelin Durukan}
+\IEEEauthorblockA{Student ID: 33993}
+\and
+\IEEEauthorblockN{Bet\"{u}l Eken}
+\IEEEauthorblockA{Student ID: 34378}
+}
+
+\maketitle
+
+\begin{abstract}
+We ask whether the sentiment of a message, and how it changes from the sender's earlier messages (\emph{tone change}), helps to detect lies in the \textit{Diplomacy} dataset of Peskov et al.\ (17{,}289 messages, 5\% lies). We add these features to logistic regression, recurrent networks, fine-tuned RoBERTa and a frozen Llama 3.1 8B, and compare the models on ten development games and two test games. The answer is largely negative: lies are slightly more positive, but mainly because they are longer, and no sentiment or tone-change feature gives a gain that holds on both development and test games. We also rerun the authors' released code with 20 random seeds. It averages 19.3 lie F1, not the published 27.0, which one seed reaches. Our best model, an average of an LSTM and Llama, reaches 58.6 macro F1 and 26.1 lie F1. It beats a baseline that sees only message length and power, but not Llama alone.
+\end{abstract}
+
+\section{Introduction}
+Trust is the basis of online communication, and it is exploited through phishing, fake identities and disinformation. Most work on automatic deception detection studies single lies told to strangers. In longer relationships, liars mix a few lies into many truthful messages. The online strategy game \textit{Diplomacy} is a safe setting for studying this: seven players negotiate in private, form alliances and eventually break them. In the dataset of Peskov et al.~\cite{peskov2020takes}, the players themselves labelled each message they sent as truthful or as a lie while playing.
+
+\textbf{Problem.} Given a message, the earlier messages between the same two players and the game score, we predict whether the \emph{sender} meant the message as a lie.
+
+\textbf{Motivation.} Psychology links lying to changes in emotional language~\cite{newman2003lying,depaulo2003cues}, and in \textit{Diplomacy} a coming betrayal is preceded by sudden changes in the betrayer's positive sentiment~\cite{niculae2015harbingers}. The models of Peskov et al.\ use no explicit sentiment. Our research question is therefore: \emph{does the sentiment of a message, and in particular how it changes compared with the sender's earlier messages, help to detect lies?}
+
+\textbf{Challenges.} Lies are rare (4.5\% of the training messages), many are short and look harmless, and people do poorly too: the receivers reach only 22.5 lie F1. With one validation game and two test games, differences between models are also easily confused with noise.
+
+\textbf{Contributions.} (i)~A test of sentiment and tone change across four model families, with controls for message length. (ii)~A 20-seed rerun of the best published model, using the authors' own code. (iii)~A comparison of LSTM, RoBERTa and large language model (LLM) detectors with a control for whether conversation history is really used. (iv)~An error analysis against human receivers. Our code is available online.\footnote{\url{https://github.com/pelnd/cs415-deception-detection}}
+
+\section{Related Work}
+\textbf{Cues to deception.} Meta-analysis finds that most verbal cues to lying are weak~\cite{depaulo2003cues}, and people judge deception at only 54\% accuracy~\cite{bond2006accuracy}. Liars use more negative-emotion words in laboratory studies~\cite{newman2003lying}, but write \emph{more} words in computer-mediated communication~\cite{hancock2008lying,zhou2004automating}. Computational work has classified deceptive essays~\cite{mihalcea2009lie}, fake reviews~\cite{ott2011finding} and interview dialogues~\cite{levitan2018interview}. These lies are mostly told on instruction, without a long shared history.
+
+\textbf{Deception in \textit{Diplomacy}.} Niculae et al.~\cite{niculae2015harbingers} predict the betrayal of an alliance from changes and imbalances in sentiment and politeness, but not whether a single message is a lie. Peskov et al.~\cite{peskov2020takes} released message-level labels. Their best model, a hierarchical ``Context'' LSTM~\cite{hochreiter1997lstm} with a power feature, reaches 57.2 macro F1 and 27.0 lie F1. Later work prompts LLMs with self-generated feedback~\cite{banerjee2024llms}, scores negotiation offers with a game-playing agent~\cite{wongkamjan2025ctrld}, or combines frozen BERT embeddings with positive-unlabelled learning~\cite{kuwar2025pulie}. These studies use different evaluation settings, so we compare only with Peskov et al.
+
+\textbf{Instability.} Results of neural models can change markedly with the random seed~\cite{reimers2017reporting}, especially when transformers are fine-tuned on little data~\cite{dodge2020finetuning}. We therefore report several seeds and average their predictions~\cite{lakshminarayanan2017ensembles}.
+
+\section{Proposed Approach}
+Fig.~\ref{fig:pipeline} gives an overview. Each model turns a message into a lie score, sentiment features are added in the same way to each, and a cutoff turns the score into a decision.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=#1, fill=#1!9, rounded corners=2pt, line width=0.6pt, inner sep=3.5pt, align=center},
+  arr/.style={-{Latex[length=1.6mm]}, line width=0.6pt, draw=cink}]
+\node[box=cgrey, text width=2.75cm] (in) at (0,0.62) {\textbf{Text}\\message + earlier messages between the two players};
+\node[box=corange, text width=2.75cm] (feat) at (0,-0.78) {\textbf{Features}\\length, power;\\\emph{tested:} sentiment, tone change};
+\node[box=cblue, text width=4.1cm] (lstm) at (5.0,1.1) {\textbf{LSTM}, message only, 5 seeds};
+\node[box=cblue, text width=4.1cm] (llama) at (5.0,0.35) {\textbf{Llama 3.1 8B}, frozen, last 5 messages\\layer-11 state $\rightarrow$ ridge classifier};
+\node[box=cblue, text width=4.1cm] (rob) at (5.0,-0.48) {\textbf{RoBERTa}, fine-tuned, last 5 messages};
+\node[box=cgrey, text width=4.1cm] (lr) at (5.0,-1.13) {\textbf{Logistic regression}, features only};
+\node[box=caqua, text width=2.7cm] (mix) at (9.7,0) {\textbf{Combine}\\standardise each score,\\average with equal weights};
+\node[box=caqua, text width=2.35cm] (cut) at (13.1,0) {\textbf{Cutoff} $\tau$\\best macro F1 on\\development games};
+\node[box=cink, text width=0.9cm] (out) at (15.6,0) {lie /\\truth};
+\coordinate (j) at (2.25,0);
+\draw[line width=0.6pt, draw=cink] (in.east) -| (j);
+\draw[line width=0.6pt, draw=cink] (feat.east) -| (j);
+\foreach \n in {lstm,llama,rob,lr} \draw[arr] (j) |- (\n.west);
+\coordinate (k) at (7.65,0);
+\draw[line width=0.6pt, draw=cink] (lstm.east) -| (k);
+\draw[line width=0.6pt, draw=cink] (llama.east) -| (k);
+\draw[line width=0.6pt, draw=cink] (rob.east) -| (k);
+\draw[arr] (k) -- (mix.west);
+\draw[arr] (mix) -- (cut);
+\draw[arr] (cut) -- (out);
+\end{tikzpicture}
+\caption{Overview. Four kinds of model score each message. Sentiment and tone-change features are added to each kind to test our research question. The LSTM, Llama and RoBERTa scores are combined in every possible mix; logistic regression is a feature-only baseline and gets no text.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Sentiment and tone-change features}
+Each message gets eight sentiment scores: four from the lexicon-based VADER~\cite{hutto2014vader}, and three class probabilities plus a polarity score, $P(\text{pos})-P(\text{neg})$, from a RoBERTa model trained on tweets~\cite{barbieri2020tweeteval,loureiro2022timelms}. Let $x_t$ be one score of message $t$, and let $D_t$ be the sender's last five earlier messages to the same receiver, with mean $\mu$ and standard deviation $\sigma$. We compute
+\begin{equation}
+\Delta_t = x_t - \mu(D_t), \qquad
+z_t = \operatorname{clip}\!\Big(\frac{x_t-\mu(D_t)}{\sigma(D_t)},-5,5\Big),
+\end{equation}
+and also the change from the sender's previous message to this receiver and from the sender's mean over the whole game. With three base scores and one flag for missing history, this gives 13 \emph{old} tone-change features.
+
+VADER's compound score grows with message length. We therefore also build \emph{new} features from two scores that depend little on length: VADER per word and the share of positive sentences. They compare a message with all earlier messages to the same receiver, and the current season with earlier seasons. No feature uses future messages.
+
+\subsection{Models}
+\textbf{Baselines.} We use the majority class, bag of words with power, and a classifier on length and power only. Power is two binary features: the sender is more than four supply centres ahead of, or behind, the receiver.
+
+\textbf{RoBERTa.} RoBERTa-base~\cite{liu2019roberta} reads the message and up to five earlier messages. Its \texttt{<s>} vector $\mathbf{h}$ is joined with standardised features $\mathbf{f}$: $P(\text{lie})=\operatorname{softmax}(\mathbf{W}[\mathbf{h};\mathbf{f}]+\mathbf{b})_{\text{lie}}$. Model (c) uses power, (d) adds sentiment and (e) adds old tone change. Training on all messages with class weights alone failed (every message was called truthful), so each epoch uses all lies and three times as many sampled truths. We train five seeds.
+
+\textbf{LSTM.} A bidirectional LSTM reads the message, and its max-pooled states are joined with length, power and two position features (who opened the conversation, new season). A variant adds a second LSTM over the conversation.
+
+\textbf{Frozen Llama.} Fine-tuning a large model on about 600 lies risks overfitting. Instead, Llama 3.1 8B~\cite{grattafiori2024llama} reads the message with its context, and we train only a linear classifier on its hidden state at the end of the message, joined with length and power into $\mathbf{x}_i$. With target $t_i=1$ for a lie and $-1$ for a truth, and $n_k$ messages in class $k$, the weights minimise
+\begin{equation}
+\sum_{k\in\{\text{lie},\text{truth}\}}\frac{1}{n_k}\sum_{i\in k}(\mathbf{w}^{\top}\mathbf{x}_i-t_i)^2+\alpha\lVert\mathbf{w}\rVert^2 ,
+\end{equation}
+so both classes count equally despite the imbalance.
+
+\textbf{Combination.} Let $s_m$ be the score of model $m$, with mean $\mu_m$ and standard deviation $\sigma_m$ on the development games. A mix of models $M$ calls a message a lie if
+\begin{equation}
+\frac{1}{|M|}\sum_{m\in M}\frac{s_m-\mu_m}{\sigma_m}\;\ge\;\tau .
+\end{equation}
+
+\subsection{Rerunning the published model}
+The authors' configuration fixes one random seed (1994). We ran their unmodified code with this seed and 19 others, changing only the seed and the path to the word vectors. We also wrote a PyTorch version (\emph{port}) and ran it on the same seeds as a check.
+
+\section{Results and Discussion}
+Our experiments answer four questions. \textbf{Q1:}~Do lies differ from truths in sentiment? \textbf{Q2:}~Do sentiment and tone change improve lie detection? \textbf{Q3:}~How reliable is the published result? \textbf{Q4:}~Which models work best, and where do they fail?
+
+\subsection{Experimental setup}
+\begin{table}[t]
+\centering
+\caption{Dataset statistics (sender's label).}
+\label{tab:data}
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Games & Messages & Lies & Lie \% & Words/msg. \\
+\midrule
+Train      & 9 & 13{,}132 & 591 & 4.5 & 20.8 \\
+Validation & 1 & 1{,}416  & 56  & 4.0 & 18.0 \\
+Test       & 2 & 2{,}741  & 240 & 8.8 & 19.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Data.} We keep the official split by game (Table~\ref{tab:data}). As one validation game with 56 lies is noisy, we pool training and validation into ten \emph{development games} (647 lies) and use leave-one-game-out cross-validation: each game is scored by a model that never saw it.
+
+\textbf{Metrics.} We report macro F1 and lie F1 on a 0--100 scale, as in~\cite{peskov2020takes}, and the area under the ROC curve (AUC), which needs no cutoff (0.5 is chance). Development AUC is the mean over the ten games.
+
+\textbf{Training details.} RoBERTa: AdamW, learning rate $2\times10^{-5}$, batch size 16, 6 epochs, inputs up to 256 tokens. LSTM: 100 units per direction, frozen RoBERTa token embeddings, AdamW with learning rate $10^{-3}$, up to 12 epochs. For both, we keep the epoch with the best average precision on a validation game. Llama: the state of layer 11 of 32 (layer 16 for the whole conversation) and the penalty $\alpha$ were chosen by development AUC.
+
+\textbf{Statistics.} On development games we compare models game by game with the Wilcoxon signed-rank test~\cite{wilcoxon1945individual}. On test we give 95\% bootstrap intervals, resampling whole conversations. Settings and cutoffs were chosen without the test games. Many of our models were scored on test, however, so the best test score is partly luck.
+
+\subsection{Q1: Lies are longer, not more emotional}
+On the development games lies are slightly more positive by VADER's compound score (AUC .547, Mann--Whitney $p=.0002$ after Holm correction~\cite{holm1979simple}), but the effect is negligible (rank-biserial $r=.09$). Length separates the classes better: lies have a median of 20 words and truths 14 (AUC .618). When lies are compared with truths of the same length, the VADER effect almost disappears (.546 to .510, Fig.~\ref{fig:length}a). VADER per word shows no difference (AUC .510, $p=.41$). The clearest length-independent effect is in tone change: lies are more common when a sender has become \emph{less} positive this season than before (AUC .448, $p=.0002$). This is the opposite of the rise in positive sentiment that Niculae et al.\ found before betrayals~\cite{niculae2015harbingers}, and still small ($r=-.10$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{length.pdf}
+\caption{The role of message length. (a)~How well single scores separate lies from truths, before and after matching lies and truths by length. (b)~Recall and precision of our best model by message length, with counts above the bars.}
+\label{fig:length}
+\end{figure*}
+
+\subsection{Q2: Sentiment and tone change do not help reliably}
+\begin{table}[t]
+\centering
+\caption{Ablation: change in AUC when features are added to each model. Up: development games improved. $p$: Wilcoxon, uncorrected. --: not run.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llrccr}
+\toprule
+ & & \multicolumn{3}{c}{Development} & \multicolumn{1}{c}{Test} \\
+\cmidrule(lr){3-5}
+Model & Added features & $\Delta$AUC & Up & $p$ & $\Delta$AUC \\
+\midrule
+Logistic   & sentiment                    & $+.003$ & 4/10  & .77  & $-.016$ \\
+regression & old tone$^{a}$               & $+.030$ & 8/10  & .02  & $-.073$ \\
+           & new tone$^{b}$               & $+.032$ & 10/10 & .002 & --\pz \\
+\midrule
+RoBERTa    & sentiment (d)                & --\pz   & --    & --   & $-.028$ \\
+           & old tone$^{a}$ (e)           & --\pz   & --    & --   & $+.037$ \\
+           & new tone                     & $+.005$ & 6/10  & .79  & $-.005$ \\
+           & sent., tone, politeness      & $+.020$ & 7/10  & .38  & $+.005$ \\
+\midrule
+RoBERTa    & sentiment path               & $+.019$ & 7/10  & .08  & $-.014$ \\
+\,+ GRU    & 28 emotions                  & $-.025$ & 2/10  & .02  & $-.007$ \\
+\midrule
+Llama      & sentiment                    & $-.002$ & 3/10  & .23  & $-.003$ \\
+           & old tone$^{a}$               & $+.011$ & 8/10  & .03  & $-.018$ \\
+           & new tone                     & $+.007$ & 7/10  & .23  & $-.002$ \\
+           & all of the above             & $+.013$ & 6/10  & .11  & $-.022$ \\
+\bottomrule
+\multicolumn{6}{p{0.94\columnwidth}}{\footnotesize $^{a}$On top of sentiment. $^{b}$On top of length-free sentiment. Logistic regression always includes length.}
+\end{tabular}
+\end{table}
+
+A classifier on sentiment and old tone change alone beats the majority class (50.3 vs.\ 47.7 macro F1 on test), but one on message length alone does better (55.8). Table~\ref{tab:ablation} adds the features to stronger models. \textbf{Sentiment} never gives a significant gain, and lowers test AUC wherever it is added alone. In RoBERTa it also lowers lie F1 by 4.1 points on average over five seeds. \textbf{Tone change} looks better at first: the old features improve logistic regression and Llama in 8 of 10 development games, and the new ones improve logistic regression in all 10. But old tone change then lowers test AUC for both models, and for Llama it is not significant after correcting for five comparisons. In RoBERTa, old tone change mostly recovers what sentiment had cost: (e) is only .009 AUC above (c) on test. Other signals (28 emotions~\cite{demszky2020goemotions}, politeness~\cite{danescu2013politeness}) give no reliable gain either.
+
+A likely reason is that text encoders already represent the tone of a message, so the scores mainly add noise. Players may also hide emotional cues on purpose, since they know that others look for them.
+
+\subsection{Q3: The published lie F1 is a high-end run}
+Fig.~\ref{fig:seeds} shows the 20 runs. The authors' code averages $56.0\pm2.0$ macro F1 and $19.3\pm5.0$ lie F1, and the seed alone moves lie F1 from 3.7 to 27.1. The published macro F1 (57.2) is reached by 4 of 20 seeds, and the published lie F1 (27.0) by one. Their own seed gives 54.9 / 16.3. Our port averages 56.4 / 21.1 and does not differ significantly from their code (Mann--Whitney $p=.44$ and $.20$), so an error in our setup is an unlikely explanation. This does not show that the published number is wrong: the PyTorch version used in the paper is not stated (we used 1.8.1), so our run of seed 1994 is not an exact repeat. It does show that a comparison with one published run is unreliable on this dataset.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\columnwidth]{seeds.pdf}
+\caption{The best model of Peskov et al.\ with 20 random seeds. Vertical bars are means; the dashed line is the published lie F1.}
+\label{fig:seeds}
+\end{figure}
+
+\subsection{Q4: Comparison of models}
+\begin{table}[t]
+\centering
+\caption{Main results. Cutoff chosen on V: the validation game, D: ten development games; otherwise the default. RoBERTa and LSTM: five-seed ensembles.}
+\label{tab:main}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & & Dev. & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){4-6}
+Model & Cut & AUC & AUC & Macro F1 & Lie F1 \\
+\midrule
+Human receivers~\cite{peskov2020takes}      & & -- & -- & 58.1 & 22.5 \\
+Context LSTM + power~\cite{peskov2020takes} & & -- & -- & 57.2 & \best{27.0} \\
+\quad authors' code, 20 seeds               & & -- & -- & 56.0 & 19.3 \\
+\quad our port, 20 seeds                    & & -- & .677 & 56.4 & 21.1 \\
+\midrule
+Majority class                & & .500 & .500 & 47.7 & \pz0.0 \\
+Bag of words + power          & & -- & -- & 54.7 & 19.8 \\
+Length + power                & D & .563 & .658 & 56.1 & 21.0 \\
+\midrule
+RoBERTa (c): power            & V & .557 & .671 & 55.7 & 21.6 \\
+RoBERTa (d): + sentiment      & V & -- & .643 & 54.6 & 16.4 \\
+RoBERTa (e): + tone change    & V & -- & .680 & 57.1 & 20.6 \\
+\quad + politeness, length    & V & .582 & .673 & 58.2 & 24.2 \\
+LSTM, message only            & V & .591 & .699 & 58.6 & 24.9 \\
+\quad rerun, stricter cutoff  & D & .592 & .696 & 56.0 & 18.0 \\
+LSTM, whole conversation      & V & .624 & .689 & 55.8 & 18.0 \\
+Llama, message only           & D & .593 & .697 & 56.6 & 18.8 \\
+Llama, last 5 messages        & D & .642 & .698 & 58.5 & 24.4 \\
+Llama, whole conversation     & D & \best{.662} & .706 & 56.6 & 20.3 \\
+\midrule
+LSTM + Llama (last 5)         & D & .638 & \best{.723} & \best{58.6} & 26.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Best model.} Of the four possible mixes of the message-only LSTM, Llama with the last five messages and RoBERTa~(c), LSTM + Llama was best on the development games, so only this mix was scored on test (Table~\ref{tab:main}). It reaches 58.6 macro F1 [55.0, 61.8] and 26.1 lie F1 [18.5, 32.7]. This is close to the published single run and above the 20-seed average of the authors' code. It also beats length + power, on development ($+.076$ AUC, 9 of 10 games, $p=.014$) and on test ($+5.1$ lie F1 [0.5, 9.9]), a comparison we added after the test scores were known. Combining itself is \emph{not} shown to help: on development games the mix is no better than Llama alone (4 of 10 games, $p=.49$).
+
+\textbf{Does the conversation help?} For Llama, adding the whole chat improves on the message alone in all 10 development games (.593 to .659 in a paired run, $p=.002$). But giving it the chat of \emph{another} pair from another game helps almost as much (.647 and .653 for two random draws). Most of the gain therefore does not come from what these two players said to each other. The smaller Qwen3-4B~\cite{yang2025qwen3} also improves with the chat (.582 to .646). Asked directly, without training, Llama is close to chance (.548 test AUC).
+
+\textbf{The cutoff matters.} The same LSTM design gets 24.9 lie F1 with a cutoff from the validation game and 18.0 with one from ten games, although its AUC is unchanged. Lie F1 alone is a fragile basis for ranking models.
+
+\subsection{Error analysis}
+\begin{table}[t]
+\centering
+\caption{Test messages with the highest and lowest lie scores of LSTM + Llama (excerpts). Rank: share of test messages with a lower score.}
+\label{tab:examples}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{6.1cm}r}
+\toprule
+Case & Message & Rank \\
+\midrule
+Caught lie & ``Hey austria. Long time no see. Sorry for the stab earlier. I think we should try to work together to stop france from winning\dots'' & 100\% \\
+\addlinespace[2pt]
+Caught lie & ``Damn- I seriously did not intend to take Trieste.\ \dots'' & 99\% \\
+\addlinespace[2pt]
+Missed lie & ``Btw have you talked to Italy?'' & 2\% \\
+\addlinespace[2pt]
+Missed lie & ``Is he giving you Belgium right now?'' & 6\% \\
+\addlinespace[2pt]
+False alarm & ``I'm not going to try to take your home centers unless I can solo, which is seeming more and more unlikely\dots'' & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Successful and unsuccessful cases.} LSTM + Llama flags 349 of the 2{,}741 test messages and finds 77 of the 240 lies (precision 22\%, recall 32\%). It catches long messages with apologies, excuses or offers of cooperation (Table~\ref{tab:examples}). It misses short, harmless-looking lies: none of the 28 lies of up to six words is found, against 44 of 86 with 32 or more words (Fig.~\ref{fig:length}b). Its false alarms are long too (median 33 words, against 12 for truths it passes). So even the best model is partly a detector of long messages.
+
+\textbf{Games differ.} Lie F1 is 31.4 on game 4 (193 lies) but 9.8 on game 12 (47 lies), so one game drives the test score.
+
+\textbf{Comparison with humans.} Of the 207 test lies that the receiver judged, the model catches 48 that fooled the receiver, the receiver catches 27 that the model misses, both catch 15, and 117 fool both. The two find largely different lies, so a tool that warns players could complement their own judgement, though about four in five warnings would be false.
+
+\subsection{Limitations}
+The test set has only two games and 240 lies, so all intervals are wide. The Llama layer was chosen on the same development games that we report, which makes its development AUC slightly optimistic. Not every feature was tested with every model, and the labels contain some noise, as players occasionally chose the wrong label by mistake.
+
+\section{Conclusion}
+We tested whether sentiment and tone change help to detect lies in \textit{Diplomacy}. Lies differ from truths in sentiment, but the difference is tiny and mostly reflects that lies are longer. Added to logistic regression, RoBERTa and Llama, sentiment gave no reliable gain. Tone change helped on development games but not on test. The published lie F1 of 27.0 lies at the upper end of what the authors' code produces over 20 seeds. Our best model, LSTM + Llama, comes close to it (26.1) and beats a length and power baseline, but still finds only a third of the lies.
+
+\textbf{Future work.} More labelled games would help most, as the evaluation is limited by the few lies and games. Other directions are to compare what players say with the moves they then make, to fine-tune a large model, and to study how model warnings and human judgement can be combined. We recommend that future studies on this dataset report several seeds, a length baseline and results per game.
+
+\section*{Appendix: Contributions of Group Members}
+\textbf{Do\u{g}ukan Do\u{g}an:} baselines and learning curve; first sentiment and tone-change features and their statistical tests; logistic regression; fine-tuned RoBERTa (c)--(e); 20-seed rerun of the published model (authors' code and port); model combination; sentiment test on Llama; progress report.
+
+\textbf{Pelin Durukan:} repository, data loader, scoring and dataset statistics; length-controlled sentiment; new tone-change features and their logistic regression; RoBERTa with length, new tone change and longer context, including leave-one-game-out runs and test scores.
+
+\textbf{Bet\"{u}l Eken:} independent check of the baselines and sentiment tests; LSTM and GRU models; Llama and Qwen experiments, including the control with another pair's chat; emotion and politeness features; length-matched comparison; first comparison with human receivers and per-game analysis.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
